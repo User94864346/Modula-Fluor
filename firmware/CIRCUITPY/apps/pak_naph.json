@@ -1,0 +1,145 @@
+{
+ "id": "pak_naph",
+ "order": 1,
+ "group": "UV",
+ "status": {
+  "de": "validiert (OF7)",
+  "en": "validated (OF7)"
+ },
+ "name": {
+  "de": "PAK_Naph (Naphthalin-kalibriert)",
+  "en": "PAH_Naph (naphthalene calibrated)"
+ },
+ "short": "PAK_Naph",
+ "method": "fluorescence",
+ "sensor": {
+  "type": "AS7331",
+  "channel": "UVA",
+  "mux": null,
+  "gain": 2048,
+  "integration_ms": 64
+ },
+ "primary": "nap",
+ "analytes": [
+  {
+   "id": "nap",
+   "label": "PAK_Naph",
+   "unit": "µg/L",
+   "decimals": 2,
+   "enrich": true,
+   "cal": {
+    "blanks": [
+     "EtOH",
+     "H2O"
+    ],
+    "default_std": 250.0
+   }
+  },
+  {
+   "id": "trp",
+   "label": "L-Trp",
+   "unit": "µg/L",
+   "decimals": 2,
+   "role": "qc",
+   "cal": {
+    "blanks": [
+     "H2O"
+    ],
+    "default_std": 250.0
+   }
+  }
+ ],
+ "derived": [
+  {
+   "id": "trp_naph",
+   "label": {
+    "de": "Trp>Naph Faktor",
+    "en": "Trp>Naph factor"
+   },
+   "from": "trp",
+   "factor": 0.251,
+   "display": false,
+   "note": "Altwert Jugend forscht 2025, nur noch in der CSV"
+  }
+ ],
+ "qc": {
+  "analyte": "trp",
+  "target": 100.0,
+  "tolerance_pct": 10.0,
+  "label": {
+   "de": "Trp-Kontrolle (wässrig)",
+   "en": "Trp control (aqueous)"
+  }
+ },
+ "enrichment": {
+  "label": {
+   "de": "SPE-Anreicherung",
+   "en": "SPE enrichment"
+  },
+  "unit": "ng/L",
+  "scale": 1000.0
+ },
+ "difference": true,
+ "setup": {
+  "holder": {
+   "de": "Fluoreszenz-Halter (90°)",
+   "en": "Fluorescence holder (90°)"
+  },
+  "cuvette": {
+   "de": "Quarz- bzw. UV-Küvette",
+   "en": "Quartz or UV cuvette"
+  },
+  "led": {
+   "de": "UV-LED 275 nm (manueller Schalter)",
+   "en": "UV LED 275 nm (manual switch)"
+  },
+  "ex_filter": {
+   "de": "nach eigenem Aufbau eintragen",
+   "en": "enter for your build"
+  },
+  "em_filter": {
+   "de": "AS7331 UVA-Kanal (UVA-Band)",
+   "en": "AS7331 UVA channel (UVA band)"
+  },
+  "range": {
+   "de": "nach eigener Validierung eintragen",
+   "en": "enter from your validation"
+  },
+  "reagents": {
+   "de": "Ethanol (Blindwert/Extrakt), Reinstwasser",
+   "en": "Ethanol (blank/extract), pure water"
+  },
+  "standards": {
+   "de": "Naphthalin in EtOH oder H2O; L-Trp 100 µg/L als QC",
+   "en": "Naphthalene in EtOH or H2O; L-Trp 100 µg/L as QC"
+  },
+  "options": {
+   "de": "SPE (C18), Differenz Zulauf/Ablauf, Trp-Faktor nur CSV",
+   "en": "SPE (C18), inlet/outlet difference, Trp factor CSV only"
+  },
+  "steps": {
+   "de": [
+    "Fluoreszenz-Halter und UV-LED-Modul einsetzen, LED einschalten.",
+    "UTC-Uhr stellen, falls Zeitstempel noetig.",
+    "Start-QC mit waessriger Trp-Kontrolle (100 µg/L) messen.",
+    "Kalibrierung PAK_Naph: Blindwert in der Matrix der Probe (EtOH oder H2O), dann Naphthalin-Standard(s).",
+    "Ohne SPE beide Volumen auf 0 setzen (Ergebnis µg/L). Mit SPE Proben-, Extraktvolumen und Wiederfindung eintragen (Ergebnis ng/L).",
+    "Messreihe: Zulaufprobe messen, RECHTS setzt sie als Referenz; danach Ablaufproben messen (Differenz Ab-Zu).",
+    "Am Tagesende End-QC messen."
+   ],
+   "en": [
+    "Insert fluorescence holder and UV LED module, switch LED on.",
+    "Set the UTC clock if time stamps are needed.",
+    "Run the day-start QC with the aqueous Trp control (100 µg/L).",
+    "Calibrate PAK_Naph: blank in the sample matrix (EtOH or H2O), then naphthalene standard(s).",
+    "Without SPE set both volumes to 0 (result µg/L). With SPE enter sample and extract volume and recovery (result ng/L).",
+    "Series: measure the inlet sample, RIGHT sets it as reference; then measure outlet samples (difference out-in).",
+    "Run the day-end QC at the end of the day."
+   ]
+  },
+  "manual": {
+   "de": "Kurzanleitung PAK-FluoroQuant OF7",
+   "en": "Quick guide PAK-FluoroQuant OF7"
+  }
+ }
+}

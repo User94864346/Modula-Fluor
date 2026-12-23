@@ -1,0 +1,7 @@
+# 2 Motivation und biologische Fragestellung {#sec-kap2}
+
+Vom landwirtschaftlich genutzten Einzugsgebiet gelangen Stickstoff- und Phosphorverbindungen über Niederschläge, Drainagen und Flüsse bis in Ästuare und Küstengewässer. Sind Licht und weitere Nährstoffe ausreichend vorhanden, kann das Phytoplankton auf diese Einträge mit verstärktem Wachstum reagieren. Chlorophyll a dient als Hinweis auf die Algenbiomasse. Wie viel Pigment eine Zelle enthält, hängt jedoch auch von Art und Lichtangebot ab.
+
+Während der Photosynthese gibt das Phytoplankton Sauerstoff ab. Nachts verbrauchen Organismen Sauerstoff durch Atmung. Stirbt eine Blüte ab, bauen Mikroorganismen das organische Material ab und zehren dabei weiteren Sauerstoff. In geschichtetem Wasser kann der Nachschub am Grund geringer sein als der Verbrauch. Deshalb sind Tageszeit, Wassertiefe und eine begleitende Sauerstoffmessung für die Interpretation wichtig.
+
+Die Forschungsfrage lautet: **Welche biologisch relevanten Veränderungen kann eine modulare optische Plattform in Süß-, Brack- und Meerwasser erfassen, und welche Messqualität ist für die einzelnen Anwendungen belegt?** Ein Ästuar bietet dafür einen natürlichen Vergleich entlang des Salzgradienten. In Häfen kommen mögliche Einträge durch Schifffahrt und den Betrieb der Hafenanlagen hinzu.

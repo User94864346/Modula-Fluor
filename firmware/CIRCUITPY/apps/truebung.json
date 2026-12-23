@@ -1,0 +1,107 @@
+{
+ "id": "truebung",
+ "order": 12,
+ "group": "NIR",
+ "status": {
+  "de": "Entwurf – Werte prüfen",
+  "en": "Draft – check values"
+ },
+ "name": {
+  "de": "Trübung (Nephelometrie, ISO 7027-1)",
+  "en": "Turbidity (nephelometry, ISO 7027-1)"
+ },
+ "short": {
+  "de": "Trübung",
+  "en": "Turbidity"
+ },
+ "method": "nephelometry",
+ "sensor_options": [
+  {
+   "type": "TSL2591",
+   "channel": "IR",
+   "mux": null,
+   "gain": 428,
+   "integration_ms": 100
+  },
+  {
+   "type": "AS7343",
+   "channel": "NIR",
+   "mux": null,
+   "gain": 256,
+   "integration_ms": 100
+  }
+ ],
+ "analytes": [
+  {
+   "id": "turb",
+   "label": {
+    "de": "Trübung",
+    "en": "Turbidity"
+   },
+   "unit": "FNU",
+   "decimals": 2,
+   "cal": {
+    "blanks": [
+     "H2O"
+    ],
+    "default_std": 10.0
+   }
+  }
+ ],
+ "setup": {
+  "holder": {
+   "de": "Nephelometrie-Halter (90°)",
+   "en": "Nephelometry holder (90°)"
+  },
+  "cuvette": {
+   "de": "klare Glasküvette, außen sauber",
+   "en": "clear glass cuvette, clean outside"
+  },
+  "led": {
+   "de": "IR-LED 860 nm",
+   "en": "IR LED 860 nm"
+  },
+  "ex_filter": {
+   "de": "keiner",
+   "en": "none"
+  },
+  "em_filter": {
+   "de": "keiner; TSL2591 IR-Kanal",
+   "en": "none; TSL2591 IR channel"
+  },
+  "range": {
+   "de": "bis höchster Formazin-Standard",
+   "en": "up to the highest formazin standard"
+  },
+  "reagents": {
+   "de": "trübungsfreies Wasser",
+   "en": "turbidity-free water"
+  },
+  "standards": {
+   "de": "Formazin-Verdünnungen (z. B. 1/10/40/100 FNU)",
+   "en": "Formazin dilutions (e.g. 1/10/40/100 FNU)"
+  },
+  "options": {
+   "de": "AS7343 Kanal NIR (noch ungetestet) im Menü Sensor wählbar",
+   "en": "AS7343 channel NIR (not yet tested) selectable in menu Sensor"
+  },
+  "steps": {
+   "de": [
+    "Nephelometrie-Halter (90°) und IR-LED-Modul einsetzen.",
+    "Blindwert mit trübungsfreiem Wasser.",
+    "Formazin-Standards aufsteigend messen.",
+    "Probe vor dem Messen vorsichtig schwenken, Luftblasen vermeiden."
+   ],
+   "en": [
+    "Insert nephelometry holder (90°) and IR LED module.",
+    "Blank with turbidity-free water.",
+    "Measure formazin standards in rising order.",
+    "Gently invert the sample before measuring, avoid bubbles."
+   ]
+  },
+  "manual": {
+   "de": "ISO 7027-1; Handbuch, Kapitel Trübung",
+   "en": "ISO 7027-1; manual, chapter turbidity"
+  }
+ }
+}

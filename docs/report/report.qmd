@@ -1,0 +1,72 @@
+---
+title: "ModulaFluor"
+subtitle: "Ein mobiles Open-Science-Fluorometer für die Umweltanalytik – Trübung, Chlorophyll, Ammonium, Orthophosphat, Nitrat + Nitrit und PAK im Gewässermonitoring"
+author:
+  - name: Vitalii Serbin
+    affiliation: Carl-von-Ossietzky-Schulzentrum Bremerhaven
+date: 2026-12-19
+abstract-title: "Jugend forscht · Fachgebiet Biologie"
+abstract: "Betreuung: Dipl.-Ing. Matthias Birkicht (ZMT) und Katja Pertlicsek (CvO). Ergänzende Anwendungen für gelöste organische Stoffe und dsDNA."
+toc: true
+toc-depth: 2
+toc-title: Inhaltsverzeichnis
+number-sections: false
+crossref:
+  fig-prefix: Abbildung
+  tbl-prefix: Tabelle
+format:
+  typst:
+    papersize: a4
+    margin:
+      top: 2.5cm
+      bottom: 2cm
+      left: 2.5cm
+      right: 2.5cm
+    fontsize: 11pt
+    mainfont: Arial
+    include-in-header:
+      - text: |
+          #set par(leading: 1.05em, spacing: 1.2em)
+  pdf:
+    pdf-engine: xelatex
+    documentclass: scrartcl
+    papersize: a4
+    geometry:
+      - top=2.5cm
+      - bottom=2cm
+      - left=2.5cm
+      - right=2.5cm
+    fontsize: 11pt
+    mainfont: Arial
+    linestretch: 1.5
+  docx:
+    toc: true
+---
+
+{{< include chapters/00-projektueberblick.qmd >}}
+
+{{< include chapters/01-kurzfassung.qmd >}}
+
+{{< include chapters/02-motivation.qmd >}}
+
+{{< include chapters/03-optik.qmd >}}
+
+{{< include chapters/04-geraetekonzept.qmd >}}
+
+{{< include chapters/05-anwendungen.qmd >}}
+
+{{< include chapters/06-qualitaetssicherung.qmd >}}
+
+{{< include chapters/07-pak-modul.qmd >}}
+
+{{< include chapters/08-einordnung.qmd >}}
+
+{{< include chapters/09-citizen-science.qmd >}}
+
+{{< include chapters/10-fazit-ausblick.qmd >}}
+
+{{< include chapters/11-danksagung.qmd >}}
+
+{{< include chapters/12-unterstuetzungsleistungen.qmd >}}
+
+{{< include chapters/99-literatur.qmd >}}

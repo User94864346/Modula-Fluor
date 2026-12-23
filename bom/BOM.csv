@@ -1,0 +1,44 @@
+Modul;Anzahl;Bauteil;Bezugsquelle;Artikel;Funktion;Hinweis;Preis_EUR;Status
+Basis;1;Adafruit PyBadge;Adafruit;4200;Steuerung, Anzeige, Datenspeicher;CircuitPython 9.2.9, Firmware MF1;60,00;bestätigt
+Basis;1;Adafruit PCA9546 4-Kanal STEMMA QT/Qwiic I2C-Multiplexer;Adafruit;5664;Sternverkabelung, je Platine ein Kanal;Adresse 0x70, 25,3 x 20,3 mm, beim Universalhalter erforderlich (untere Platinenstecker dort nicht nutzbar), erlaubt gleiche I2C-Adressen;5,00;geplant
+Basis;1;Gehäuseset PyBadge;3D-Druck;dsDNA-Projekt v1r4;Gehäuse der Steuereinheit;STEP in hardware/mechanical/dsdna-modul;12,50;bestätigt
+Basis;1;USB-Micro-Kabel (Datenkabel);diverse;USB Micro;Programmierung, Stromversorgung;;5,00;bestätigt
+Basis;0 oder 1;LiPo-Akku 3,7 V, 400 mAh;diverse;;Mobiler Betrieb;optional;10,00;optional
+Basis;2;STEMMA-QT/Qwiic-Kabel (JST SH, 4-polig);diverse;JST SH 4-pin;Sensoranschluss I2C;10 cm;3,00;bestätigt
+Basis;1;SparkFun Qwiic-auf-Grove-Adapterkabel;SparkFun;PRT-15109;Verbindung PyBadge zu Qwiic;;3,00;bestätigt
+Basis;4;Schraube M2,5 x 20 mit Mutter;diverse;M2.5x20;Deckel PyBadge;;1,00;bestätigt
+Basis;4;Schraube M3 x 20 mit Mutter;diverse;M3x20;Befestigung Halter am Gehäuse;;1,00;bestätigt
+LED;je Modul;IO-Rodeo-LED-Platine radial 16 mA;JLCPCB (Fertigung und Bestückung nach IO-Rodeo-Daten) oder IO Rodeo;radial_16mA ver_0p1_rev_3;Konstantstrom für die LED;Gerber/BOM/CPL in hardware/pcb/LED_board_iorodeo;10,00;bestätigt
+Fluorometrie VIS;1;Adafruit TSL2591 (STEMMA QT);Adafruit;1980;Detektor Fluoreszenz, Streulicht, Durchlicht;Adresse 0x29;8,50;bestätigt
+Fluorometrie VIS;1;Adafruit AS7343 Spektralsensor;Adafruit;offen;Alternativer Detektor, DAN-Assay (F2);in MF1 wählbar, noch ungetestet;offen;offen
+PAK;2;UV-LED-Platine 275 nm, IControl HV LED V0.1 R2 (24 mA, Vin 3,3–5 V);JLCPCB (Fertigung und Bestückung nach IO-Rodeo-Daten);275nm_SU_CULBN2_24mA ver_0p1_rev_2;Anregung PAK (zwei gegenüberliegende Platinen);hardware/pcb/LED_board_275nm_iorodeo, UV-Schutz beachten;offen;bestätigt
+PAK;1;SparkFun Mini Spectral UV Sensor AS7331 (Qwiic), Lötlochreihe abgesägt;Eckstein (SparkFun);SF23518 / SEN-23518;UVA-Detektion bei 90°;ca. 25 x 13 mm, I2C 0x74, Treiber iorodeo-as7331 (angepasst);39,21;bestätigt
+PAK;1;Küvettenhalter PAK;3D-Druck/Fräsen;Kuevettenhalter_PAK.step;Zwei-LED-Halter, 90°-Geometrie;hardware/mechanical/pak-modul;offen;bestätigt
+PAK;1;Deckel PAK;3D-Druck;PAK_Deckel.step;Lichtdichter Abschluss;hardware/mechanical/pak-modul;offen;bestätigt
+PAK;1;Quarzküvette 10 mm;diverse;offen;UV-durchlässiges Probengefäß;;offen;offen
+PAK;1;C18-SPE-Kartusche;diverse;offen;Anreicherung aus 50 mL Wasser;optional;offen;offen
+Chlorophyll;1;LED 450 nm;offen;offen;Anregung Chlorophyll;595 µW/cm², 20 nm, 18°;offen;offen
+Chlorophyll;1;Bandpassfilter Neemoo BP650;Neemoo;BP650;Emissionsfilter vor TSL2591;Halbwertsgrenzen 621–677 nm;offen;bestätigt
+Trübung;1;Weißlicht-LED (SMD, radialer Aufbau);offen;offen;Lichtquelle Nephelometrie;164 µW/cm², MF1-Profil nennt IR 860 nm – abgleichen;offen;offen
+Photometrie;1;LED 660 nm (radial);offen;offen;Orthophosphat, Ammonium;1350 µW/cm², 20 nm, 20°;offen;offen
+Photometrie;1;LED 520 nm (radial);offen;offen;Nitrat + Nitrit, Nitrit, Eisen;;offen;offen
+Photometrie;1;Durchlichthalter 10 mm (IO Rodeo);3D-Druck;Kuevettenhalter_10mm_Absorbanz_IORodeo.step;Absorbanz 180°;hardware/mechanical/absorbanz-halter;offen;bestätigt
+Photometrie;1;Durchlichthalter 50 mm;3D-Druck;Kuevettenhalter_50mm_Absorbanz.step;Absorbanz 180°, fünffache Schichtdicke;Taschenlänge vor Druck an Küvette anpassen;offen;Entwurf
+Photometrie;n;Küvette 10 mm;Sarstedt;offen;Probengefäß;wiederverwendbar;offen;offen
+Photometrie;n;Küvette 50 mm;Hach Lange;LZP341;Probengefäß;wiederverwendbar;offen;bestätigt
+dsDNA;1;LED Ice Blue/Cyan 5 mm, 485 nm;LEDs and More;1030055;Anregung dsDNA;30°, 12000 mcd, 3,2 V;1,00;bestätigt
+dsDNA;1;Anregungsfilter Neemoo Ex470BP-40;Neemoo;Ex470BP-40;Anregungsfilter;8 x 8 x 1 mm;10,00;bestätigt
+dsDNA;1;Emissionsfilter Neemoo Em532BP-40;Neemoo;Em532BP-40;Emissionsfilter;8 x 8 x 1 mm;10,00;bestätigt
+dsDNA;1;Röhrchenhalter mit Optik und Lichtschutz;3D-Druck;A–F (dsDNA-Projekt);Halter 0,5-mL-PCR-Röhrchen;hardware/mechanical/dsdna-modul;25,00;bestätigt
+dsDNA;50;PCR-Röhrchen 0,5 mL, dünnwandig;Promega;E4941;Probengefäß;;10,00;bestätigt
+dsDNA;1;QuantiFluor ONE dsDNA System;Promega;offen;Assay;TM405;offen;bestätigt
+Zubehör;1;HMF Outdoorkoffer ODK100, 23 cm, Rasterschaumstoff;HMF;ODK100-23CM-02;Transport;IP67;16,99;bestätigt
+PAK_Phe;2;UV-LED-Platine 255 nm (16 mA) mit LED Inolux IN-C35PPCTGU0;JLCPCB (Fertigung und Bestückung nach IO-Rodeo-Daten), LED über Global Sourcing oder DigiKey;255nm_IN_C35PPCTGU0_16mA ver_0p1_rev_1;Anregung Phenanthren (geplant);hardware/pcb/LED_board_255nm_iorodeo, UV-C-Schutz beachten;ca. 20 (je LED);geplant
+Fluorometrie VIS;1;Küvettenhalter 10 mm mit 90°-Port (Halter + Portadapter);3D-Druck;Kuevettenhalter_10mm_90grad_*.step;Fluoreszenz/Streulicht bei 90°;hardware/mechanical/halter-90grad, 2x M3x12 selbstschneidend;offen;Entwurf
+Universalhalter;1;Halter 10 mm, 3D-Druck (PETG/PLA schwarz);eigener Druck;Universalhalter_10mm_Magnet_Halter.stl;Küvettenaufnahme 12,6 mm (Küvette außen 12,5 x 12,5 mm), vier gleiche Seiten;hardware/mechanical/universalhalter-magnet;;geplant
+Universalhalter;4;Träger (LED, Sensor, radial, Blindplatte), 3D-Druck;eigener Druck;Traeger_*.stl, Blindplatte_Lichtfalle.stl;Platinenaufnahme mit Magneten;Anzahl je nach Messaufbau;;geplant
+Universalhalter;16;Neodym-Scheibenmagnet 6 x 3 mm;diverse;N35 oder stärker;Magnethalterung der Träger;8 im Halter, 2 je Träger, Polung: Halter N außen, Träger S innen;;geplant
+Universalhalter;12;Einschmelzmutter M2,5 x 5,7;ruthex;RX-M2,5X5,7;Gewinde für Platinenschrauben;4 je Platinenträger, Loch Ø 4,0 mm;;geplant
+Universalhalter;12;Linsenkopfschraube ISO 7380 M2,5 x 6;diverse;ISO 7380 M2,5x6;Platine auf Träger;4 je Platine;;geplant
+Universalhalter;4;STEMMA-QT/Qwiic-Kabel (JST SH, 4-polig);diverse;JST SH 4-pin;Multiplexer zu je einer Platine (oberer Stecker) und zum PyBadge;10 cm;6,00;geplant
+Universalhalter;1;2K-Epoxidkleber;diverse;5-Minuten-Epoxid;Magnete einkleben;;;geplant

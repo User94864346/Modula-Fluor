@@ -1,0 +1,5 @@
+# 3 Optische Messung und biologische Aussage {#sec-kap3}
+
+Ein Fluorophor absorbiert Anregungslicht und gibt einen Teil der Energie als längerwelliges Licht wieder ab. Der Detektor erfasst die Emission seitlich bei 90°; ein Filter unterdrückt gestreutes Anregungslicht. Für die Trübung (Nephelometrie) wird gerade dieses seitlich gestreute Licht gemessen. In der Photometrie liegt der Detektor gegenüber der LED (180°) und misst, wie stark die Probe das durchgehende Licht abschwächt.
+
+Quenching vermindert die Fluoreszenzausbeute. Bei lebenden Algen kann sie sich schon mit der vorausgegangenen Lichtexposition ändern. Auch Temperatur, Eigenabsorption und Streuung beeinflussen das Signal. Eine Chlorophyllmessung im Ethanolextrakt und eine In-vivo-Messung am lebenden Phytoplankton brauchen deshalb jeweils einen eigenen Messbezug [@arar1997; @foster2022].

@@ -1,0 +1,101 @@
+{
+ "id": "chla",
+ "order": 11,
+ "group": "VIS",
+ "status": {
+  "de": "Entwurf – Werte prüfen",
+  "en": "Draft – check values"
+ },
+ "name": {
+  "de": "Chlorophyll a (Fluoreszenz)",
+  "en": "Chlorophyll a (fluorescence)"
+ },
+ "short": "Chl a",
+ "method": "fluorescence",
+ "sensor_options": [
+  {
+   "type": "TSL2591",
+   "channel": "FULL",
+   "mux": null,
+   "gain": 428,
+   "integration_ms": 200
+  },
+  {
+   "type": "AS7343",
+   "channel": "F7",
+   "mux": null,
+   "gain": 256,
+   "integration_ms": 100
+  }
+ ],
+ "analytes": [
+  {
+   "id": "chla",
+   "label": "Chl a",
+   "unit": "µg/L",
+   "decimals": 2,
+   "cal": {
+    "blanks": [
+     "Aceton 90%"
+    ],
+    "default_std": 10.0
+   }
+  }
+ ],
+ "setup": {
+  "holder": {
+   "de": "Fluoreszenz-Halter (90°)",
+   "en": "Fluorescence holder (90°)"
+  },
+  "cuvette": {
+   "de": "Glasküvette (lösemittelfest)",
+   "en": "Glass cuvette (solvent resistant)"
+  },
+  "led": {
+   "de": "blaue LED ~450 nm",
+   "en": "blue LED ~450 nm"
+  },
+  "ex_filter": {
+   "de": "Bandpass blau (nach Aufbau)",
+   "en": "blue band-pass (per build)"
+  },
+  "em_filter": {
+   "de": "Langpass ~650 nm (vor dem TSL2591)",
+   "en": "long-pass ~650 nm (in front of TSL2591)"
+  },
+  "range": {
+   "de": "nach eigener Validierung",
+   "en": "from your validation"
+  },
+  "reagents": {
+   "de": "Aceton 90 % (Extraktion), Filter GF/F",
+   "en": "Acetone 90 % (extraction), GF/F filters"
+  },
+  "standards": {
+   "de": "Chlorophyll a (z. B. Sigma C5753) in Aceton 90 %",
+   "en": "Chlorophyll a (e.g. Sigma C5753) in acetone 90 %"
+  },
+  "options": {
+   "de": "Methode ohne Ansäuerung (nach Welschmeyer)",
+   "en": "Non-acidification method (Welschmeyer)"
+  },
+  "steps": {
+   "de": [
+    "Probe filtrieren, Filter in Aceton 90 % extrahieren (dunkel, kalt).",
+    "Halter und blaues LED-Modul einsetzen.",
+    "Blindwert Aceton 90 %, dann Chl-a-Standards messen.",
+    "Extrakte messen; Ergebnis über Extrakt-/Probenvolumen umrechnen."
+   ],
+   "en": [
+    "Filter the sample, extract the filter in acetone 90 % (dark, cold).",
+    "Insert holder and blue LED module.",
+    "Blank acetone 90 %, then measure Chl a standards.",
+    "Measure extracts; convert via extract/sample volume."
+   ]
+  },
+  "manual": {
+   "de": "Handbuch, Kapitel Chlorophyll",
+   "en": "Manual, chapter chlorophyll"
+  }
+ }
+}

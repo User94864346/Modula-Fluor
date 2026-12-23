@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Wenn Sie ModulaFluor verwenden, zitieren Sie bitte dieses Repository."
+title: "ModulaFluor – ein mobiles Open-Science-Fluorometer für die Umweltanalytik"
+authors:
+  - family-names: Serbin
+    given-names: Vitalii
+    affiliation: "Carl-von-Ossietzky-Schulzentrum Bremerhaven"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+keywords:
+  - fluorometer
+  - photometer
+  - nephelometry
+  - PAH
+  - environmental monitoring
+  - CircuitPython
+  - open hardware
+references:
+  - type: software
+    title: "DIY-QuantiFluorONE-dsDNA-Fluorometer"
+    authors:
+      - family-names: Birkicht
+        given-names: Matthias
+    version: "1.0.3"
+    doi: "10.5281/zenodo.21909959"
+  - type: software
+    title: "Open Colorimeter"
+    authors:
+      - name: "IO Rodeo"
+    url: "https://github.com/iorodeo/open_colorimeter"

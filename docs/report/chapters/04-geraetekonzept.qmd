@@ -1,0 +1,27 @@
+# 4 Modulares Geräte- und Anwendungskonzept {#sec-kap4}
+
+Das Open Colorimeter liefert die photometrische Basis. Ein Adafruit PyBadge mit CircuitPython 9.2.9 und der Software MF1 übernimmt Steuerung, Anzeige und Datenspeicherung (@fig-geraetebasis). Am 90°-Küvettenhalter des Open Colorimeters für 10-mm-Küvetten lassen sich Lichtquellen, Filter und Sensoren für Fluoreszenz oder Streulicht kombinieren. Für die Durchlichtmessung (180°) nimmt in diesem Halter der zweite LED-Platz gegenüber der LED einen Sensor auf. Das gilt nicht für die beiden Sonderaufbauten: Das PAK-Modul belegt beide LED-Plätze mit 275-nm-LEDs und misst mit einem modifizierten Minisensor bei 90°, und der dsDNA-Halter für 0,5-mL-PCR-Röhrchen besitzt nur einen 90°-Messweg. Absorbanzmessungen erfolgen daher im 10-mm-Küvettenhalter oder in eigenen Durchlichthaltern für 10-mm-Küvetten von Sarstedt und 50-mm-Küvetten von Hach Lange (LZP341; @fig-durchlichthalter). Diese Küvetten sind wiederverwendbar und günstiger als Glasküvetten. Die fünffache Schichtdicke der 50-mm-Küvette erhöht nach Lambert-Beer die Absorbanz entsprechend und erleichtert so die Messung niedriger Konzentrationen. Für UV-Anwendungen wird eine Quarzküvette mit 10 mm Schichtdicke eingesetzt. Ein geschlossener Messraum und eine reproduzierbare Küvettenposition begrenzen Fremdlicht und Geometrieänderungen. Für den mobilen Einsatz werden Gerät, Halter und Küvetten in einem HMF-Outdoorkoffer ODK100 (23 cm) mit vorgestanztem Rasterschaumstoff transportiert [@hmf_odk100].
+
+![Gemeinsame Gerätebasis am Beispiel des dsDNA-Aufbaus: Adafruit PyBadge als Steuer- und Anzeigeeinheit (Vorder- und Rückseite), montiertes Gerät mit optischem Messkopf sowie Bauteilsatz aus 3D-gedruckten Halterungen, LED-Platine, Sensor und Verschraubung. Foto: Adafruit, M. Birkicht.](figures/fig01_geraetebasis.jpg){#fig-geraetebasis width=100%}
+
+![Durchlichthalter für den Absorbanzmodus: rechts Spritzenvorsatzfilter, der Halter für 50-mm-Küvetten (Hach Lange LZP341) mit PS-Küvette(n) und links oben das Gerät mit aufgesetztem Halter samt 10 mm-Küvette (Quarz). Die Anzeige zeigt eine Orthophosphatmessung vor der Kalibration. Foto: V. Serbin](figures/fig02_durchlichthalter.jpg){#fig-durchlichthalter width=45%}
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  **Bauteil**       **Einsatz im Messprofil**
+  ----------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+  TSL2591           Breitbandiger VIS/NIR-Detektor für das Weißlicht-Streusignal, die rote Chlorophyllfluoreszenz hinter einem Bandpass und die Photometrie [@ams_tsl2591].
+
+  AS7331            UV-Sensor mit getrennten UVA-, UVB- und UVC-Kanälen. Für die PAK-Auswertung dient der UVA-Kanal [@ams_as7331].
+
+  AS7343            Mehrkanaliger Spektralsensor. Für den DAN-Assay liegt die Produktfluoreszenz um 415 nm im Bereich des F2-Kanals [typisches Maximum 425 nm, @ams_as7343].
+
+  LEDs und Filter   Die LED legt die Anregung fest. Der Emissionsfilter vor dem Sensor bestimmt mit dessen spektraler Empfindlichkeit, welcher Teil der Fluoreszenz erfasst wird.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+: Optische Bauteile und ihre Aufgabe im ModulaFluor {#tbl-bauteile}
+
+### Vergleichsgerät und Messprofil
+
+Das Trilogy von Turner Designs nutzt austauschbare Module für Fluoreszenz, Trübung und Absorbanz sowie 10 × 10 mm große Küvetten. Diese Geometrie macht es zum kommerziellen Vergleichsgerät. Leistungsdaten eines Trilogy-Moduls beziehen sich auf dessen jeweilige Optik und Kalibration [@turner_trilogy_spec; @turner_trilogy_manual; @turner_trilogy].
+
+Zum Messprofil gehören LED, Filter, Detektorkanal, Verstärkung, Integrationszeit, Küvette, Blindwert und Kalibrationsgleichung. Ein Wechsel der Optik verändert das Verhältnis zwischen Konzentration und Signal. Daher wird jedes Ergebnis zusammen mit dem verwendeten Profil dokumentiert. Signale werden in diesem Bericht einheitlich als Counts des jeweiligen Sensorkanals angegeben.

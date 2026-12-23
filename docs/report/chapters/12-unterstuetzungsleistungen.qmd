@@ -1,0 +1,7 @@
+# Unterstützungsleistungen {.unnumbered}
+
+Projektbearbeitung: Vitalii Serbin, Carl-von-Ossietzky-Schulzentrum Bremerhaven. Betreuung: Dipl.-Ing. Matthias Birkicht (ZMT) und Katja Pertlicsek (CvO).
+
+Das PAK-Modul wurde im Rahmen von Jugend forscht selbst entwickelt. Die photometrischen Versuche zu Ammonium, Orthophosphat und Nitrat + Nitrit auf Open-Colorimeter-Basis sowie das separate dsDNA-Projekt von Matthias Birkicht sind Vorarbeiten und wurden auch mit mir zusammen im Rahmen des JuFo-Projektes 2025 getestet. Die mechanischen Teile des dsDNA-Aufbaus (@fig-geraetebasis) entwickelten Matthias Birkicht und Florian Bock (3D-Haven, Bremerhaven). Joanne Long (IO Rodeo) stellte ein Fluoreszenzmodul Version 2 für 1-cm-Küvetten als Sachspende zur Verfügung, was aber letztlich nicht zum Einsatz kommt, weil die Sensorentfernung und LED-Entfernung zu groß sind.
+
+Bei der redaktionellen Verdichtung, Vereinheitlichung und Formatierung des Berichts wurden die KI-Assistenten ChatGPT (OpenAI) und Claude (Anthropic) eingesetzt. Versuche, Messdaten und Auswertungen stammen aus dem Projekt.

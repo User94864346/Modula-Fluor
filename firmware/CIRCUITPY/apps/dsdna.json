@@ -1,0 +1,102 @@
+{
+ "id": "dsdna",
+ "order": 10,
+ "group": "VIS",
+ "status": {
+  "de": "Entwurf – Werte prüfen",
+  "en": "Draft – check values"
+ },
+ "name": {
+  "de": "dsDNA (Fluoreszenzfarbstoff)",
+  "en": "dsDNA (fluorescent dye)"
+ },
+ "short": "dsDNA",
+ "method": "fluorescence",
+ "sensor_options": [
+  {
+   "type": "TSL2591",
+   "channel": "FULL",
+   "mux": null,
+   "gain": 428,
+   "integration_ms": 200
+  },
+  {
+   "type": "AS7343",
+   "channel": "F4",
+   "mux": null,
+   "gain": 256,
+   "integration_ms": 100
+  }
+ ],
+ "analytes": [
+  {
+   "id": "dsdna",
+   "label": "dsDNA",
+   "unit": "ng/µL",
+   "decimals": 3,
+   "cal": {
+    "blanks": [
+     "Puffer"
+    ],
+    "default_std": 1.0,
+    "decimals": 3
+   }
+  }
+ ],
+ "setup": {
+  "holder": {
+   "de": "Fluoreszenz-Halter (90°)",
+   "en": "Fluorescence holder (90°)"
+  },
+  "cuvette": {
+   "de": "Fluoreszenzküvette oder PCR-Tube-Adapter",
+   "en": "Fluorescence cuvette or PCR tube adapter"
+  },
+  "led": {
+   "de": "blaue LED ~470 nm",
+   "en": "blue LED ~470 nm"
+  },
+  "ex_filter": {
+   "de": "Bandpass blau (nach Aufbau)",
+   "en": "blue band-pass (per build)"
+  },
+  "em_filter": {
+   "de": "Langpass ~510 nm (vor dem TSL2591)",
+   "en": "long-pass ~510 nm (in front of TSL2591)"
+  },
+  "range": {
+   "de": "laut Farbstoff-Kit",
+   "en": "per dye kit"
+  },
+  "reagents": {
+   "de": "dsDNA-Farbstoff-Kit (z. B. QuantiFluor-Typ), TE-Puffer",
+   "en": "dsDNA dye kit (e.g. QuantiFluor type), TE buffer"
+  },
+  "standards": {
+   "de": "Lambda-DNA-Verdünnungen",
+   "en": "Lambda DNA dilutions"
+  },
+  "options": {
+   "de": "Mehrpunktkalibrierung",
+   "en": "Multi-point calibration"
+  },
+  "steps": {
+   "de": [
+    "Fluoreszenz-Halter und blaues LED-Modul einsetzen.",
+    "Blindwert: Farbstoff in Puffer ohne DNA.",
+    "Lambda-DNA-Standards mit Farbstoff messen.",
+    "Proben mit Farbstoff ansetzen, Inkubationszeit laut Kit, messen."
+   ],
+   "en": [
+    "Insert fluorescence holder and blue LED module.",
+    "Blank: dye in buffer without DNA.",
+    "Measure lambda DNA standards with dye.",
+    "Prepare samples with dye, incubate per kit, measure."
+   ]
+  },
+  "manual": {
+   "de": "github.com/matthiasbirkich/diy-quantifluorone-dsdna-fluorometer",
+   "en": "github.com/matthiasbirkich/diy-quantifluorone-dsdna-fluorometer"
+  }
+ }
+}

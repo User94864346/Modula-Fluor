@@ -1,0 +1,3 @@
+# 9 Gewässeruntersuchung und (Citizen) Science {#sec-kap9}
+
+Für eine Messreihe eignen sich beispielsweise zwei Stationen oberhalb und unterhalb eines Zuflusses. Die Forschenden entnehmen zur gleichen Tageszeit oder im Tagesgang Proben, erfassen die Begleitparameter und messen mit denselben Profilen. Eine Wiederholung nach einem Regenereignis kann Hinweise auf Einträge liefern. Blindwerte und Kontrollen bleiben mit den Messwerten verknüpft. So lässt sich diskutieren, welche signifikanten Unterschiede zu verzeichnen sind und welche Ursachen durch eine weitere Probenahme verifiziert werden könnten.

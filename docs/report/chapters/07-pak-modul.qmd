@@ -1,0 +1,33 @@
+# 7 PAK-Modul als quantitative Fallstudie {#sec-kap7}
+
+Das PAK-Modul ist der im Rahmen von Jugend forscht selbst entwickelte Teil der Plattform und quantitativ am weitesten dokumentiert [@serbin2026a; @serbin2026b].
+
+## 7.1 Aufbau und Messbedingungen
+
+Zwei gegenüberliegende 275-nm-LEDs beleuchten eine 10-mm-Quarzküvette. Der AS7331 erfasst die Fluoreszenz im UVA-Kanal bei 90° zur Anregung. Verstärkung, Integrationszeit und Divider bestimmen die nutzbare Signalskala. Die ausgewerteten Naphthalinmessungen wurden bei Gain 2048 und 4096 ms Integrationszeit nach 20 Minuten Vorwärmzeit aufgenommen; die Ethanolreihe wurde ohne Divider gemessen.
+
+## 7.2 Technischer Vergleich mit L-Tryptophan
+
+Mit einer LED stieg die Steigung von 18,164 Counts je µg/L im ursprünglichen Halter auf 24,301 im neuen Halter. Die Standardkonfiguration mit zwei LEDs erreichte 56,050 Counts je µg/L. Die Ein-LED-Reihe im neuen Halter diente gezielt dem Vergleich der Geometrie. Ausgewertet wurden dort vier Stufen zwischen 75 und 250 µg/L, für den Zwei-LED-Halter sieben zwischen 12,5 und 250 µg/L. Die unterschiedlichen Stufen begrenzen die getrennte Zuordnung der Effekte von Geometrie und LED-Zahl. L-Tryptophan bleibt als ungefährliche Kontrollsubstanz für die Qualitätssicherung im Einsatz.
+
+## 7.3 Direkte Naphthalinkalibration in Ethanol
+
+Die Regression über sechs gleich gewichtete Stufenmittelwerte von 0 bis 40,05 µg/L ergab S = 5.192,07 + 67,5074 · c (R² = 0,9951). S bezeichnet das UVA-Signal in Counts, c die Konzentration in µg/L. Die Rückrechnung eines Signals von 6.542 Counts ergibt beispielsweise 20,0 µg/L. Bei Stoffgemischen wird der Wert in µg/L PAK~Naph~ angegeben.
+
+## 7.4 Modellgrenzen der Ethanolreihe
+
+Aus der Residualstandardabweichung von 82,31 Counts und der Steigung ergibt sich eine Verfahrensstandardabweichung von 1,22 µg/L. Die modellbasierten Nachweis- und Bestimmungsgrenzen nach DIN 32645 betragen für diese Ethanolreihe 2,99 und 11,00 µg/L [@din32645; @serbin2026b].
+
+## 7.5 Festphasenextraktion aus synthetischem Meerwasser
+
+Zur Anreicherung wurden 50 mL synthetisches Meerwasser mit 94,5 ng Naphthalin dotiert (1,89 µg/L) und über eine C18-Kartusche gegeben [vgl. @sajkowski2023]. Nach dem Waschen wurde mit Ethanol eluiert, das gegenüber Methanol als weniger bedenklich eingestuft wird [@prat2016]. Die Signaldifferenz zwischen Eluat und Verfahrensblindwert betrug 2.962,4 Counts. Mit der Ethanolsteigung entspricht das 43,88 µg/L im Eluat. Bei 2,4 mL aufgefangenem Eluat ergibt sich eine scheinbare Wiederfindung von rund 111 %.
+
+## 7.6 Direkte Meerwasserkalibration für das Scrubberwasser-Screening
+
+Die sechs gleich gewichteten Stufenmittelwerte von 0 bis 225 µg/L ergaben S = 3.548,72 + 47,441 · c (R² = 0,9906; @fig-meerwasser). Die Steigung von 47,44 Counts je µg/L liegt zwischen den Steigungen der früheren Demoprofile: 33,97 im oberen Teilbereich (50–450 µg/L) und 71,11 im unteren (0–50 µg/L). Im über beide Demoprofile abgedeckten Bereich bis 450 µg/L war die untere Teilgerade damit rund 2,09-mal so steil wie die obere. Die Zuordnung gilt für die jeweils verwendeten Geräteprofile [@serbin2026c].
+
+![Direkte Naphthalinkalibration in Meerwasser. Punkte zeigen die sechs Stufenmittel, die durchgezogene Gerade ihre lineare Anpassung. Eigene Darstellung aus den Projektmessdaten.](figures/fig04_naphthalin_meerwasser.png){#fig-meerwasser width=85%}
+
+## 7.7 Unsicherheiten bei SPE und direkter Meerwassermessung
+
+Für die SPE ergibt die Modellrechnung eine Wiederfindung von (111 ± 16) % (Erweiterungsfaktor 2). Wesentliche Beiträge sind Eluatvolumen, Kalibrationssteigung und Pipettierung. Der blankkorrigierte Eluatwert lag knapp oberhalb des höchsten Ethanolstandards. Bei der direkten Meerwassermessung entspricht eine Einzelablesung von 100 µg/L PAK~Naph~ einem geschätzten 95-%-Bereich von 72 bis 128 µg/L. Zusätzliche Matrixeffekte realer Scrubberproben sind darin unberücksichtigt. Da eine Differenzmessung zwischen Zulauf- und Ablauf stattfindet, werden Störsignale eliminiert, vorausgesetzt, das Zulaufwasser ist weitgehend frei von PAK.

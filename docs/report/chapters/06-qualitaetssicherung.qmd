@@ -1,0 +1,7 @@
+# 6 Untersuchungsdesign und Qualitätssicherung {#sec-kap6}
+
+Für einen Gewässervergleich werden Probenahmestelle, Tiefe, Uhrzeit, Temperatur, pH, Salzgehalt und Trübung zusammen mit der Proben-ID erfasst. Aus derselben Probe werden Teilproben für die unterschiedlichen Messverfahren entnommen. Lebendes Phytoplankton wird in der unfiltrierten Probe gemessen. Für gelöste Stoffe gehören Filtertyp und Lagerung zum Protokoll.
+
+Ein zur Probe passender Blindwert erfasst Signale der Matrix, der Küvette und gegebenenfalls der Reagenzien. Ein Kontrollstandard prüft, ob die Kalibration weiterhin gilt. Bei der Photometrie wird die Absorbanz aus den dunkelwertkorrigierten Intensitäten von Blindwert und Probe berechnet. Bei der Fluoreszenz wird die Konzentration anhand der linearen Kalibrierfunktion für das jeweilige Profil bestimmt [@din38402]. Verdünnungen gehen als Faktor in die Rückrechnung ein. Für die Auswertung der Kalibrationen wurde die Open Fluorometer Calibration Suite verwendet [@birkicht2026suite].
+
+Mehrere Ablesungen derselben Küvettenfüllung zeigen die kurzfristige Streuung des Geräts. Unabhängig angesetzte Standards oder getrennt aufgearbeitete Proben erfassen zusätzlich Pipettierung und Probenvorbereitung. Deshalb werden Wiederholungsart und Anzahl gemeinsam mit Mittelwert und Standardabweichung angegeben. Messunsicherheiten werden nach dem Eurachem-Leitfaden aus den einzelnen Beiträgen kombiniert [@ellison2012]. Datensätze halten auch fest, ob ein Kanal gesättigt war und welches Messprofil die Firmware geladen hatte.

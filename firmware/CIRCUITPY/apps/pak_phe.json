@@ -1,0 +1,102 @@
+{
+ "id": "pak_phe",
+ "order": 2,
+ "group": "UV",
+ "status": {
+  "de": "Entwurf – Werte prüfen",
+  "en": "Draft – check values"
+ },
+ "name": {
+  "de": "PAK_Phe (Phenanthren, IMO)",
+  "en": "PAH_Phe (phenanthrene, IMO)"
+ },
+ "short": "PAK_Phe",
+ "method": "fluorescence",
+ "sensor": {
+  "type": "AS7331",
+  "channel": "UVA",
+  "mux": null,
+  "gain": 2048,
+  "integration_ms": 64
+ },
+ "primary": "phe",
+ "analytes": [
+  {
+   "id": "phe",
+   "label": "PAK_Phe",
+   "unit": "µg/L",
+   "decimals": 2,
+   "enrich": true,
+   "cal": {
+    "blanks": [
+     "EtOH",
+     "H2O"
+    ],
+    "default_std": 50.0
+   }
+  }
+ ],
+ "enrichment": {
+  "label": {
+   "de": "SPE-Anreicherung",
+   "en": "SPE enrichment"
+  },
+  "unit": "ng/L",
+  "scale": 1000.0
+ },
+ "difference": true,
+ "setup": {
+  "holder": {
+   "de": "Fluoreszenz-Halter (90°)",
+   "en": "Fluorescence holder (90°)"
+  },
+  "cuvette": {
+   "de": "Quarz- bzw. UV-Küvette",
+   "en": "Quartz or UV cuvette"
+  },
+  "led": {
+   "de": "UV-LED 255 nm",
+   "en": "UV LED 255 nm"
+  },
+  "ex_filter": {
+   "de": "nach eigenem Aufbau eintragen",
+   "en": "enter for your build"
+  },
+  "em_filter": {
+   "de": "AS7331 UVA-Kanal",
+   "en": "AS7331 UVA channel"
+  },
+  "range": {
+   "de": "IMO-Grenzwert 50 µg/L PAHphe über Zulauf (bei 45 t/MWh)",
+   "en": "IMO limit 50 µg/L PAHphe above inlet (at 45 t/MWh)"
+  },
+  "reagents": {
+   "de": "Ethanol, Reinstwasser",
+   "en": "Ethanol, pure water"
+  },
+  "standards": {
+   "de": "Phenanthren (Feststoff mit CoA) in EtOH",
+   "en": "Phenanthrene (solid with CoA) in EtOH"
+  },
+  "options": {
+   "de": "SPE, Differenz Zulauf/Ablauf; QC-Standard noch festlegen",
+   "en": "SPE, inlet/outlet difference; QC standard to be defined"
+  },
+  "steps": {
+   "de": [
+    "Fluoreszenz-Halter und 255-nm-LED-Modul einsetzen, LED einschalten.",
+    "Kalibrierung: Blindwert in der Probenmatrix, dann Phenanthren-Standards.",
+    "Messreihe: Zulauf messen, RECHTS = Referenz, danach Ablauf (Differenz)."
+   ],
+   "en": [
+    "Insert fluorescence holder and 255 nm LED module, switch LED on.",
+    "Calibration: blank in the sample matrix, then phenanthrene standards.",
+    "Series: measure inlet, RIGHT = reference, then outlet (difference)."
+   ]
+  },
+  "manual": {
+   "de": "IMO MEPC.340(77); Handbuch, Kapitel PAK",
+   "en": "IMO MEPC.340(77); manual, chapter PAH"
+  }
+ }
+}

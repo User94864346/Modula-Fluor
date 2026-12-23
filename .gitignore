@@ -1,0 +1,14 @@
+# Quarto
+docs/report/_output/
+docs/report/.quarto/
+docs/report/*.typ
+docs/report/*_files/
+# Python
+__pycache__/
+*.pyc
+# Betriebssystem
+.DS_Store
+Thumbs.db
+# Messdaten vom Gerät (nicht versionieren)
+firmware/CIRCUITPY/data/
+firmware/CIRCUITPY/cal/

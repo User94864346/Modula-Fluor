@@ -1,0 +1,67 @@
+# 5 Anwendungen und experimenteller Stand {#sec-kap5}
+
+## 5.1 Trübung als Hinweis auf suspendierte Partikel
+
+Im Modellversuch ersetzten Milchverdünnungen die teuren Formazinstandards. Eine Weißlicht-LED (SMD im radialen Aufbau, 164 µW/cm²) beleuchtete die 10-mm-Küvette. Der TSL2591 erfasste das Streulicht bei 90°. Beide Reihen umfassten sechs Stufen mit je drei Messungen. Die Steigungen lagen bei 17,91 und 17,66 Counts je nomineller NTU-Stufe (R² = 0,99912 bzw. 0,99980). Die NTU-Zuordnung gilt für die angesetzten Modellstufen; die Rückführung auf Formazin erfordert einen Referenzvergleich [@long2023; @iso7027; s. @fig-truebung].
+
+![Streulicht der Milchverdünnungen, links Reihe 0–10, rechts Reihe 0–100 nominelle NTU. Punkte zeigen die Stufenmittel, Linien die getrennten linearen Anpassungen. Eigene Darstellung aus den Projektmessdaten.](figures/fig03_truebung_milch.png){#fig-truebung width=100%}
+
+## 5.2 Chlorophyll im Spinatextrakt und im Gewässer
+
+Spinatblätter lieferten einen Pigmentextrakt in 90 % Ethanol; Ethanol ersetzt dabei das gesundheitlich und ökologisch ungünstigere Aceton [@prat2016; @iso10260]. Eine 450-nm-LED (595,34 µW/cm², Bandbreite 20 nm, Abstrahlwinkel 18°) regte die Probe an. Der TSL2591 erfasste die rote Fluoreszenz bei 90° hinter dem Neemoo BP650 (Halbwertsgrenzen 621–677 nm). Die photometrische Vergleichsmessung erfolgte mit einer radialen 660-nm-LED (1.350,45 µW/cm², 20 nm Bandbreite, 20°). Als Referenz stand das Hach DR6000 zur Verfügung.
+
+Der Extrakt zeigt, dass diese Optik die rote Pigmentfluoreszenz erfasst. Für einen Bezug auf Chlorophyll a in der Wasserprobe müssen filtriertes Wasservolumen, Extraktvolumen und Schichtdicke bekannt sein. Eine Messung ohne Ansäuerung mit enger spektraler Auswahl vermindert den Einfluss von Chlorophyll b und Phäopigmenten [@welschmeyer1994]. Eine direkte In-vivo-Messung erfasst dagegen das Fluoreszenzsignal der lebenden Algen in der Küvette.
+
+## 5.3 Gelöste organische Stoffe
+
+CDOM bezeichnet die lichtabsorbierende Fraktion der gelösten organischen Substanz. Ihr fluoreszierender Anteil (FDOM) kann sich entlang eines Flusses durch terrestrische Einträge, mikrobiellen Abbau und Verdünnung verändern. Für den Vergleich von Wasserproben müssen Filtration und Spektralfenster übereinstimmen. Eine Umrechnung des Signals in gesamten gelösten organischen Kohlenstoff erfordert eine lokale Referenzbeziehung [@cyr2017; @turner_cdom].
+
+## 5.4 dsDNA nach der Extraktion von Umwelt-DNA
+
+Ein fluoreszierender Farbstoff bindet doppelsträngige DNA. Im separat erprobten Selbstbaugerät regt eine 485-nm-LED (16 mA) den QuantiFluor-ONE-Assay im 0,5-mL-PCR-Röhrchen an. Anregungsfilter Ex470BP-40, Emissionsfilter Em532BP-40 und TSL2591 bilden den optischen Messweg [@promega2022]. Als Vergleich diente der Promega Quantus. Die dsDNA-Konzentration unterstützt die Qualitätskontrolle nach der Extraktion. Für Aussagen über Arten folgen gezielte PCR oder Sequenzierung. Aufbau, Firmware und Validierung sind im Repository des Projekts dokumentiert [@birkicht2026dsdna].
+
+## 5.5 PAK, Öle und Treibstoffe
+
+Naphthalin, Phenanthren und ihre Alkylhomologen können gemeinsam in ölbelastetem Wasser vorkommen. Ihr Beitrag zum UVA-Signal hängt von Konzentration, Anregung und Fluoreszenzausbeute ab. Das Ergebnis wird als PAK~Naph~ angegeben: Es entspricht der Konzentration eines Naphthalinstandards mit gleicher optischer Antwort. Ein auffälliger Wert hilft bei der Auswahl von Proben für eine stoffspezifische Analyse [@cyr2019; @paert2021; @magnusson2023].
+
+## 5.6 Ammonium, Orthophosphat und Nitrat + Nitrit
+
+Für jede dieser drei Messgrößen liegt eine eigene photometrische Kalibration auf der Basis des Open Colorimeters vor. Die Verfahren wurden als Vorarbeit im Rahmen zweier vom ZMT betreuter Abschlussarbeiten in der Aquakultur in Vietnam praktisch erprobt. @birkicht2025 beschreibt den Vergleich mit dem Laborphotometer Hach DR3900.
+
+### Ammonium (NH~4~^+^)
+
+Die photometrische Kalibration umfasst 0–8 mg/L. Bei der Beurteilung einer Wasserprobe sind pH, Temperatur und Salzgehalt wichtig: Sie beeinflussen, welcher Anteil des gesamten Ammoniak/Ammonium-Gehalts als fischgiftiges NH~3~ vorliegt. Als fluorometrische Variante ist die Reaktion mit o-Phthaldialdehyd (OPA) und Sulfit vorgesehen. Eine 365-nm-LED regt das Reaktionsprodukt an, dessen Fluoreszenz zwischen 410 und 450 nm erfasst wird [@holmes1999].
+
+### Orthophosphat
+
+Der in Meerwasser erprobte photometrische Aufbau erfasst 0,05–1 mg/L Orthophosphat. Nach der Reaktion mit Molybdat und der Reduktion mit Ascorbinsäure entsteht Molybdänblau. Eine 660-nm-LED durchleuchtet die 10-mm-Küvette. Der gegenüberliegende TSL2591 erfasst das durchgelassene Licht. Das Ergebnis beschreibt den gelösten, für Algen direkt verfügbaren Phosphoranteil.
+
+### Nitrat + Nitrit (NO~3~^−^ + NO~2~^−^)
+
+Die photometrische Kalibration für den Summenparameter umfasst 0,1–10 mg/L. Er beschreibt die oxidierten anorganischen Stickstoffverbindungen im Wasser. Für eine fluorometrische Variante mit einem Zielbereich von 0,05–5 µmol/L reduziert Nitratreduktase das Nitrat zu Nitrit. Dieses reagiert mit 2,3-Diaminonaphthalin (DAN). Nach Alkalisierung wird das Produkt bei 365 nm angeregt und seine Fluoreszenz um 415 nm mit dem AS7343 erfasst. Ein Parallelansatz ohne Enzym erfasst das ursprüngliche Nitrit. Bei vollständiger Reduktion ergibt die Differenz den Nitratanteil [@misko1993].
+
+## 5.7 Messprofile und Machbarkeitsversuche im Umweltmonitoring
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  **Messgröße**     **Messprofil und Ergebnis**                                                                                         **Umweltbezug**
+  ----------------- ------------------------------------------------------------------------------------------------------------------- -------------------------------------------
+  Trübung           Weißlicht, TSL2591 bei 90°. Milchreihen bis nominal 10 bzw. 100 NTU.                                                Partikeleintrag und Sedimentaufwirbelung
+
+  Chlorophyll       450 nm, BP650, TSL2591 bei 90°. Spinatextrakt; photometrischer Vergleich bei 660 nm.                                Phytoplankton und Eutrophierung
+
+  FDOM              Fluoreszenz gelöster Stoffe; in Süß- und Salzwasser getestet. Ergebnis bezogen auf das jeweilige Spektralfenster.   Eintrag und Umbau organischer Substanz
+
+  Ammonium          Photometrie bei 180°: 0–8 mg/L. Fluorometrische Variante: OPA, 365-nm-LED, Emission 410–450 nm.                     Nährstoffeintrag und NH~3~-Risiko
+
+  Nitrat + Nitrit   Photometrie bei 180°: 0,1–10 mg/L. DAN-Variante: 365 nm, AS7343 F2; Zielbereich 0,05–5 µmol/L.                      Verfügbarer anorganischer Stickstoff
+
+  Orthophosphat     Molybdänblau, 660 nm, 10-mm-Küvette bei 180°: 0,05–1 mg/L, in Meerwasser erprobt.                                   Phosphorangebot für Primärproduzenten
+
+  PAK               Zwei 275-nm-LEDs, AS7331 bei 90°. Direkte Meerwasserkalibration: 0–225 µg/L PAK~Naph~.                              Screening von Hafen- und Scrubberwässern
+
+  dsDNA             QuantiFluor ONE, 485-nm-LED, TSL2591 bei 90°. Separater Röhrchenaufbau mit Quantus-Vergleich.                       Prüfung der DNA-Ausbeute aus Umweltproben
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+: Messgrößen, Optik und erreichter Versuchsstand {#tbl-messgroessen}
+
+Beim PAK-Modul ist der Zwei-LED-Halter der Standard. Die L-Tryptophan-Steigung lag um 131 % über der Ein-LED-Vergleichsreihe im neuen Halter und um 209 % über der des ursprünglichen Ein-LED-Aufbaus. Für Naphthalin in Meerwasser beträgt die Steigung im Bereich 0–225 µg/L rund 47 Counts je µg/L. Die früheren Demoprofile zeigten im unteren Bereich eine größere Steigung als im oberen (Abschnitt 7.6).

@@ -1,0 +1,104 @@
+{
+ "id": "nitrit",
+ "order": 21,
+ "group": "VIS",
+ "status": {
+  "de": "Entwurf – Werte prüfen",
+  "en": "Draft – check values"
+ },
+ "name": {
+  "de": "Nitrit (Photometrie, Kit)",
+  "en": "Nitrite (photometry, kit)"
+ },
+ "short": "NO2",
+ "method": "absorbance",
+ "sensor_options": [
+  {
+   "type": "TSL2591",
+   "channel": "FULL",
+   "mux": null,
+   "gain": 25,
+   "integration_ms": 100
+  },
+  {
+   "type": "AS7343",
+   "channel": "F4",
+   "mux": null,
+   "gain": 64,
+   "integration_ms": 100
+  }
+ ],
+ "analytes": [
+  {
+   "id": "nitrit",
+   "label": "NO2",
+   "unit": "mg/L",
+   "decimals": 3,
+   "cal": {
+    "blanks": [
+     "Reagenz"
+    ],
+    "default_std": 0.5,
+    "decimals": 3
+   }
+  }
+ ],
+ "setup": {
+  "holder": {
+   "de": "Absorbanz-Halter (180°, gerade)",
+   "en": "Absorbance holder (180°, straight)"
+  },
+  "cuvette": {
+   "de": "5-cm-Küvette (Glas/PS)",
+   "en": "5 cm cuvette (glass/PS)"
+  },
+  "led": {
+   "de": "grüne LED 520 nm",
+   "en": "green LED 520 nm"
+  },
+  "ex_filter": {
+   "de": "keiner",
+   "en": "none"
+  },
+  "em_filter": {
+   "de": "keiner; die LED bestimmt die Wellenlänge (TSL2591 FULL)",
+   "en": "none; the LED sets the wavelength (TSL2591 FULL)"
+  },
+  "range": {
+   "de": "laut Kit; LED nach Reagenz und Messbereich wählen",
+   "en": "per kit; choose LED by reagent and range"
+  },
+  "reagents": {
+   "de": "Nitrit-Testkit (Azofarbstoff)",
+   "en": "Nitrite test kit (azo dye)"
+  },
+  "standards": {
+   "de": "NaNO2-Verdünnungen",
+   "en": "NaNO2 dilutions"
+  },
+  "options": {
+   "de": "Mehrpunktkalibrierung, Nullabgleich je Serie; AS7343 Kanal F4 (noch ungetestet) im Menü Sensor wählbar",
+   "en": "Multi-point calibration, zero per series; AS7343 channel F4 (not yet tested) selectable in menu Sensor"
+  },
+  "steps": {
+   "de": [
+    "Halter und LED-Modul einsetzen, LED einschalten.",
+    "Kalibrierung: Reagenzblindwert messen, dann Standards (mind. 1, besser 3-5) mit Kit-Reagenzien.",
+    "Probe mit Kit-Reagenzien ansetzen, Reaktionszeit laut Hersteller abwarten.",
+    "Messreihe oeffnen. LINKS = Nullabgleich mit frischem Reagenzblindwert.",
+    "Probe einsetzen, A druecken. Ueber dem hoechsten Standard: Probe verduennen."
+   ],
+   "en": [
+    "Insert holder and LED module, switch LED on.",
+    "Calibration: measure reagent blank, then standards (at least 1, better 3-5) with the kit reagents.",
+    "Prepare the sample with the kit reagents; wait the reaction time given by the supplier.",
+    "Open a series. LEFT = zero with a fresh reagent blank.",
+    "Insert sample, press A. Above the highest standard: dilute the sample."
+   ]
+  },
+  "manual": {
+   "de": "Handbuch, Kapitel Photometrie",
+   "en": "Manual, chapter Photometry"
+  }
+ }
+}
