@@ -1,0 +1,1 @@
+{"gain": 25, "ms": 100, "factors": {}, "sensor_idx": 0, "cal": {"nitrit": {"std_conc": 0.5, "date": "", "points": [[0.5, 970.64]], "ms": 100, "sensor": "TSL2591:FULL", "gain": 25, "matrix": "Reagenz", "blank": 983.2}}}

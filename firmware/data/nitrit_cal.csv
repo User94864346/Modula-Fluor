@@ -1,0 +1,3 @@
+timestamp_utc,app,analyte,point,concentration,unit,matrix,signal,raw,gain_x,integration_ms,quality_flag
+,nitrit,nitrit,BLANK,0.0000,mg/L,Reagenz,983.1999512,24580,25,100,CLOCK_UNSET;SENSOR_REINIT
+,nitrit,nitrit,STANDARD,0.5000,mg/L,Reagenz,970.6398926,24266,25,100,CLOCK_UNSET
