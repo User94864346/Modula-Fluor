@@ -1,0 +1,43 @@
+{
+ "name": "pH Kresolrot",
+ "typ": "4pl",
+ "kanaele": [
+  "FZ",
+  "FY"
+ ],
+ "leds": [
+  "LED 1: 430 nm",
+  "LED 2: 575 nm"
+ ],
+ "werte": {
+  "t": 25.0
+ },
+ "abfrage": [
+  "t"
+ ],
+ "bereich": [
+  7.2,
+  8.8
+ ],
+ "dosis": true,
+ "blind": "Probe OHNE Indikator einsetzen.",
+ "probe": "Indikator zugeben, mischen, gleiche Kuevette einsetzen.",
+ "hilfe": {
+  "50": [
+   "Halter 5 cm Dual-LED, LZP341, 7 mL.",
+   "Kresolrot 0,04 %: 20 uL."
+  ],
+  "10": [
+   "Halter 1 cm Dual-LED, Makrokuevette, 3 mL.",
+   "Kresolrot 0,04 %: 43 uL."
+  ],
+  "alle": [
+   "Sensor AS7343 (FZ, FY).",
+   "1. Blindwert mit Probe ohne Indikator.",
+   "2. Indikator zugeben, verschliessen, mischen, messen.",
+   "3. RECHTS: gleiche Menge noch einmal zugeben und messen. Dosis 0 = pH ohne Indikatoreinfluss.",
+   "Kalibrierung: mind. 4, besser 6 Puffer, pH 6,5 bis 9,5, Salzgehalt wie Probe."
+  ]
+ },
+ "board": "430/575"
+}

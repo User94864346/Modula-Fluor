@@ -1,0 +1,51 @@
+ModulaFluor-Software: MF1.3 mit Dual-LED-Messung DL1.1
+=====================================================
+Voraussetzung: Adafruit PyBadge mit CircuitPython 9.x (gebaut für 9.2.9)
+
+INSTALLATION
+1. Den kompletten Inhalt von CIRCUITPY auf dem PC sichern.
+2. Auf dem PyBadge löschen, falls vorhanden (sonst werden alte Dateien geladen):
+     Ordner mf
+     Ordner dual
+     as7331.py
+     adafruit_tsl2591.py
+     lib/adafruit_as7343.py
+   NICHT löschen: cal, data, mf_settings.json, pak_settings.json
+3. Eigene Änderungen an Profilen: Werte aus der Sicherung in die neuen Profile
+   im Ordner apps übertragen. Die neuen Profile enthalten den Eintrag "led",
+   ohne ihn schaltet die Firmware das Dual-LED-Board nicht.
+4. Den INHALT des Ordners CIRCUITPY aus diesem Paket auf das Laufwerk
+   kopieren und vorhandene Dateien ersetzen.
+5. Laufwerk auswerfen, PyBadge aus- und wieder einschalten.
+
+STARTEN
+- Normal einschalten: MF1.3 (Photometrie, Fluoreszenz, Trübung, PAK).
+- SELECT gedrückt halten und einschalten: Dual-LED-Messung (pH, Alkalinität,
+  Absorbanz mit zwei LEDs). Zurück über den letzten Menüpunkt.
+
+NÄHRSTOFFE MIT DEM DUAL-LED-BOARD (LED 1 = 527 nm, LED 2 = 660 nm)
+- Nitrit, Nitrat und Eisen nutzen LED 1, Ammonium und Phosphat LED 2.
+- Die Firmware erkennt das Board im Hauptmenü und schaltet die LED selbst.
+  In der Zeile "Sensor" steht dann L1 oder L2.
+- Für das Dual-LED-Board jede Applikation einmal eigen kalibrieren. Die
+  Kalibrierung mit dem Einzel-LED-Board bleibt gespeichert.
+- Ab Board V0.4 erkennt die Firmware die Bestückung an den Lötbrücken und lehnt
+  ein falsches Board ab. Ein Board ohne Lötbrücken wird akzeptiert, das Ergebnis
+  erhält dann das Kennzeichen LED_UNMARKED. "Sensoren pruefen" zeigt das Board an.
+
+ERSTE PRÜFUNG
+- MF1.3: "Sensoren pruefen", danach Blindwert messen.
+- Dual-LED: "Sensoren pruefen", "LED-Test", "Blindwert".
+  Nötig sind das Dual-LED-Board (0x41) und der AS7343 (0x39).
+
+INHALT
+  CIRCUITPY/             alles für das Laufwerk, mit Startbild ModulaFluor
+  quelltext/             lesbarer Quelltext, NICHT auf den PyBadge kopieren
+  tools/                 Prüf- und Übersetzungsprogramme für den PC
+  Applikationen_DE.md    Übersicht der Applikationen
+  Aufbau_und_Profile.md  Aufbau der Firmware und Profilformat
+
+PRÜFSTAND
+  Am PyBadge: Vorversion MF1.1 mit direkt angeschlossenem TSL2591 (Blindwert).
+  Am PC mit nachgebildeter Hardware: MF1.3 mit Dual-LED-Board, TSL2591, AS7343
+  und Multiplexer; Dual-LED-Messung DL1.1.

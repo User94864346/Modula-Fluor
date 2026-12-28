@@ -1,0 +1,57 @@
+{
+ "name": "pH mCP Meer",
+ "typ": "mcp",
+ "kanaele": [
+  "FZ",
+  "FY"
+ ],
+ "leds": [
+  "LED 1: 430 nm",
+  "LED 2: 575 nm"
+ ],
+ "werte": {
+  "t": 25.0,
+  "s": 35.0,
+  "a": 1.0,
+  "b": 0.0
+ },
+ "abfrage": [
+  "t",
+  "s"
+ ],
+ "bereich": [
+  7.2,
+  8.4
+ ],
+ "grenzen": {
+  "t": [
+   5,
+   35
+  ],
+  "s": [
+   20,
+   40
+  ]
+ },
+ "dosis": true,
+ "blind": "Probe OHNE Indikator einsetzen.",
+ "probe": "Indikator zugeben, mischen, gleiche Kuevette einsetzen.",
+ "hilfe": {
+  "50": [
+   "Halter 5 cm Dual-LED, LZP341, 7 mL.",
+   "m-Kresolpurpur 1 mmol/L: 21 uL."
+  ],
+  "10": [
+   "Halter 1 cm Dual-LED, Makrokuevette, 3 mL.",
+   "m-Kresolpurpur 1 mmol/L: 45 uL."
+  ],
+  "alle": [
+   "Sensor AS7343 (FZ, FY). Ergebnis: pH Gesamtskala.",
+   "1. Blindwert mit Probe ohne Indikator.",
+   "2. Indikator zugeben, verschliessen, mischen, messen.",
+   "3. RECHTS: gleiche Menge noch einmal zugeben und messen. Dosis 0 = pH ohne Indikatoreinfluss.",
+   "Kalibrierung: a und b aus dem Vergleich mit einem Spektralphotometer."
+  ]
+ },
+ "board": "430/575"
+}

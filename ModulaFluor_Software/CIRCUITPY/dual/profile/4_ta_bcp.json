@@ -1,0 +1,59 @@
+{
+ "leds": [
+  "LED 1: 430 nm",
+  "LED 2: 575 nm"
+ ],
+ "abfrage": [
+  "m0",
+  "m",
+  "t"
+ ],
+ "blind": "Unbehandelte Probe OHNE Indikator einsetzen.",
+ "probe": "Angesaeuerte, begaste Probe MIT Indikator einsetzen.",
+ "name": "TA BCP",
+ "typ": "bcp",
+ "kanaele": [
+  "FZ",
+  "FY"
+ ],
+ "werte": {
+  "t": 25.0,
+  "s": 35.0,
+  "m0": 100.0,
+  "m": 4.3,
+  "c": 0.05,
+  "a": 1.0,
+  "b": 0.0,
+  "pk": 5.8182
+ },
+ "bereich": [
+  4.4,
+  5.2
+ ],
+ "grenzen": {
+  "t": [
+   24.5,
+   25.5
+  ],
+  "s": [
+   29,
+   37
+  ]
+ },
+ "hilfe": {
+  "50": [
+   "Halter 5 cm Dual-LED, LZP341, 7 mL."
+  ],
+  "10": [
+   "Halter 1 cm Dual-LED, Makrokuevette, 3 mL. Fuenffache Indikatormenge."
+  ],
+  "alle": [
+   "Sensor AS7343 (FZ, FY), LED 2: 575 nm.",
+   "1. 100 g Probe genau einwiegen (m0).",
+   "2. Saeure schrittweise zugeben, bis End-pH 4,4 bis 5,2; zurueckwiegen (m).",
+   "3. 5 min begasen, auf 25 Grad temperieren, messen.",
+   "Kalibrierung: Saeurereihe wie bei BPB."
+  ]
+ },
+ "board": "430/575"
+}

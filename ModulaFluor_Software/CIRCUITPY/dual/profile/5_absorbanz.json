@@ -1,0 +1,34 @@
+{
+ "name": "Absorbanz 2 LEDs",
+ "typ": "absorbanz",
+ "kanaele": [
+  "F4",
+  "F7"
+ ],
+ "tsl": true,
+ "leds": [
+  "LED 1: 527 nm",
+  "LED 2: 660 nm"
+ ],
+ "werte": {},
+ "abfrage": [],
+ "bereich": [
+  0,
+  14
+ ],
+ "blind": "Reagenzblindwert oder Probe ohne Farbreagenz einsetzen.",
+ "probe": "Gefaerbte Probe einsetzen.",
+ "hilfe": {
+  "50": [
+   "Halter 5 cm Dual-LED, LZP341, 7 mL."
+  ],
+  "10": [
+   "Halter 1 cm Dual-LED, Makrokuevette, 3 mL."
+  ],
+  "alle": [
+   "Zeigt A1 (LED 1) und A2 (LED 2).",
+   "Sensor AS7343 oder TSL2591 (LEDs ab 500 nm).",
+   "Andere LEDs: im Profil unter kanaele den AS7343-Kanal eintragen."
+  ]
+ }
+}
