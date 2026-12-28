@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ammoniumaufnahme durch Elodea</title>
+<meta name="claude:search" content="Interaktive Simulation eines 16-Stunden-Versuchs: Elodea canadensis nimmt Ammonium aus Leitungswasser auf. Regler für pH, CO2, Licht (PPFD) und Startkonzentration, ein- und ausblendbare Modellkurven, Import eigener Messwerte per CSV oder Einfügen, Einheiten mg/L oder µmol/L, Vergleich von Kinetik erster Ordnung und Michaelis-Menten mit Messpunkten, NH3-Toxizität und volumenkorrigierter Massenbilanz. Weiße Seite mit gezeichneten Einmachgläsern und Diagrammen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2018);--ink:light-dark(#10231a,#eaf4ee);--mute:light-dark(#53655b,#a5bbae);--line:light-dark(#d5dfd9,#2b4538);--field:light-dark(#d9efdf,#173526);--fo:light-dark(#1f6fd6,#4a90e8);--mm:light-dark(#d9540b,#e0662a);--ctl:light-dark(#7a867f,#8fa197);--plant:light-dark(#1d7a3c,#4db56b);--warn:light-dark(#ffe3d3,#4a2613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1200px)/2))}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px;max-width:20ch;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;font-weight:800;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}.small{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--mute);font-size:13px}
+.field{background:var(--field)}
+:focus-visible{outline:3px solid var(--fo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.eig,.eigen .orig{display:none}.eigen .eig{display:revert}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;padding-bottom:20px}
+#glas{height:auto}#glas text{fill:var(--ink);font-size:14px}
+.akt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button.zw{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.zeit{display:flex;gap:12px;align-items:center}.zeit input{flex:1}
+button{font:600 16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--plant);cursor:pointer}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<header class="band field"><div class="top">
+<div><h1 id="titel">Elodea halbiert das Ammonium in gut acht Stunden</h1>
+<p><span class="orig">2 g <i>Elodea canadensis</i> in 400 mL gepuffertem Leitungswasser, 22 °C, Dauerlicht.</span><span class="eig" id="eigT"></span> Jeder Punkt im Wasser steht für <span id="punkt">0,025 mg</span> NH₄⁺.</p>
+<div class="zeit"><button id="play" type="button">Abspielen</button><input type="range" id="zeit" min="0" max="16" step="0.25" value="6" aria-label="Zeit in Stunden"><b id="zeitO" style="width:4.5em;text-align:right"></b></div>
+<div class="akt"><button id="impAuf" type="button" class="zw">Messwerte importieren</button><button id="impOrig" type="button" class="zw eig">Originalversuch laden</button></div></div>
+<svg id="glas" viewBox="0 0 520 262" role="img" aria-label="Versuchsglas mit Elodea und Kontrollglas ohne Pflanze"></svg>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px}
+.reg{display:grid;gap:2px 24px;align-content:start}
+.reg label{display:grid;grid-template-columns:1fr auto;font-weight:600}.reg label input{grid-column:1/-1}.reg .einh{align-items:center;gap:12px;margin-bottom:10px}.einh select{font:600 16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.reg output{font-weight:800;font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:4px 0 8px}.leg span::before{content:"";display:inline-block;width:20px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:6px}.leg .d::before{border-top-style:dashed}.leg .p::before{width:9px;height:9px;border:0;border-radius:9px;background:var(--c)}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.wahl label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer}.wahl label:has(:checked){border-color:var(--c)}.wahl input{width:20px;height:20px;margin:0;accent-color:var(--c)}
+.wrap{position:relative}.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:6px;white-space:nowrap;display:none}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}.zahlen b{display:block;text-wrap:balance;font-size:21px;line-height:1.15;font-weight:800}.zahlen span{font-size:14px;color:var(--mute)}
+#hinweis{background:var(--warn);padding:12px 14px;border-radius:8px;font-size:15px;margin-top:16px}#hinweis:empty{display:none}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);gap:10px}.main>section:first-child{display:contents}.wrap{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-top:6px}}@media(max-width:600px){.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="band main">
+<section><h2>Konzentration im Wasser</h2>
+<div class="wahl" role="group" aria-label="Modellkurven ein- und ausblenden"><label style="--c:var(--fo)"><input type="checkbox" id="zeig1" checked>1. Ordnung</label><label style="--c:var(--mm)"><input type="checkbox" id="zeig2" checked>Michaelis-Menten</label></div>
+<div class="leg"><span style="--c:var(--ctl)">Kontrolle, Modell</span><span class="p" style="--c:var(--ink)">Elodea, gemessen ± SD</span><span class="p" style="--c:var(--ctl)">Kontrolle, gemessen ± SD</span><span class="d" id="legS" style="--c:var(--ink)">C_soll</span></div>
+<div class="wrap"><svg id="c1" role="img" aria-label="Ammoniumkonzentration über 16 Stunden"></svg><div class="tip" id="tip"></div></div>
+<div class="zahlen" id="zahlen"></div><p class="small" id="gem" style="margin:12px 0 0"></p><div id="hinweis" role="status"></div></section>
+<section class="reg" id="reg1"><h2>Bedingungen</h2><label for="einh" class="einh">Einheiten<select id="einh"><option value="0">mg/L und °dH</option><option value="1">µmol/L und mmol/L</option></select></label></section>
+</main>
+
+<style>.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.stab{display:flex;height:46px;gap:2px;margin:6px 0 4px}.stab i{border-radius:4px}.bil{display:grid;grid-template-columns:14px 1fr auto;gap:2px 10px;font-size:15px;align-items:center;margin-bottom:18px}.bil i{width:12px;height:12px;border-radius:3px}.bil b{font-variant-numeric:tabular-nums}@media(max-width:800px){.zwei{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band field zwei">
+<div><h2>Wo sich die Modelle trennen</h2><p>Aufnahmerate je Gramm Frischgewicht unter den eingestellten Bedingungen. <span class="orig">Im gemessenen Bereich liegen beide Kurven fast aufeinander, darüber biegt Michaelis-Menten ab.</span></p>
+<svg id="c2" height="300" role="img" aria-label="Aufnahmerate gegen Konzentration"></svg></div>
+<div><h2 id="bilH">Massenbilanz nach 16 Stunden</h2><p id="bilT"></p>
+<div id="bilanz"></div>
+<p class="orig">Im Versuch selbst können bis zu 0,08 mg (4,5 µmol) des Elodea-Anteils auf Nitrifikation entfallen. Der Pflanze bleiben damit mindestens etwa 0,61 mg (34 µmol).</p>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="korr" checked style="width:22px;height:22px;accent-color:var(--plant)"> Volumenkorrektur anwenden</label><p class="small" id="korrT"></p></div>
+</section>
+
+<section class="band zwei">
+<div><h2>Anpassung an deine Messwerte</h2><div class="scroll"><table id="fit"></table></div><p id="fitT" style="margin-top:12px"></p></div>
+<div><h2>Freies Ammoniak (NH₃)</h2><p id="nhT"></p><svg id="c3" height="220" role="img" aria-label="NH3-Konzentration über die Zeit"></svg></div>
+</section>
+
+<style>table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}details{border-top:1px solid var(--line)}summary{font-weight:800;font-size:18px;min-height:52px;display:flex;align-items:center;cursor:pointer}li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px}</style>
+<section class="band" style="padding-top:0">
+<h2>Gemessen und angenommen</h2>
+<ul>
+<li><b>Aus deinen Daten:</b> Geschwindigkeitskonstante, Kontrolldrift und Massenbilanz.</li>
+<li><b>Annahme, nicht gemessen:</b> die Wirkung von pH, CO₂, Licht und NH₃. Im Versuch waren diese Größen nicht getrennt variiert. Die Regler zeigen plausible Richtungen, keine Vorhersage.</li>
+<li><b>Licht:</b> tanh-Kurve mit E<sub>k</sub> = 73 µmol m⁻² s⁻¹ (Angelstein und Schubert 2009, verwandte Art <i>E. nuttallii</i>), 30 % Aufnahme im Dunkeln angenommen. <span class="orig">Gemessen wurden etwa 4000 lx (Torch-Bearer-Spektrometer). Für weißes LED-Licht mit 5000 K sind das ungefähr 58 µmol m⁻² s⁻¹, mit einem üblichen Faktor umgerechnet und nicht aus dem Spektrum bestimmt.</span></li>
+<li><b>CO₂:</b> Halbsättigung 80 µM. Die Hälfte der Leistung bleibt ohne CO₂ erhalten, weil Elodea auch Hydrogencarbonat nutzt (Anteil angenommen).</li>
+<li><b>pH:</b> wirkt über CO₂, den NH₄⁺-Anteil und NH₃. pH und CO₂ sind über die Karbonathärte gekoppelt, deshalb bewegt ein Regler den anderen mit.</li>
+<li class="orig"><b>Messung:</b> NH₄⁺, NO₂⁻ und NO₃⁻ mit API-Tropftests angefärbt und mit dem ModulaFluor gemessen.</li>
+<li class="eig"><b>Nitrifikation:</b> Ohne NO₂⁻- und NO₃⁻-Messung ist nur die Abnahme von NH₄⁺ belegt, nicht allein die Aufnahme durch die Pflanze.</li>
+<li class="orig"><b>Nitrifikation:</b> NO₂⁻ stieg im Versuch von etwa 0 auf 0,2 mg/L, NO₃⁻ blieb unter 0,5 mg/L. Das erklärt rund 4 % der Abnahme über Nitrit und höchstens weitere 8 % über Nitrat. Nicht erfasst ist Nitrat oder Nitrit, das die Pflanze gleich wieder aufnahm.</li>
+<li class="orig"><b>Kontrollen:</b> unter demselben Licht wie die Elodea-Gläser, ebenfalls abgedeckt und gepuffert.</li>
+</ul>
+<details><summary>Gleichungen</summary>
+<p id="calT"></p>
+<p>1. Ordnung: dc/dt = −k · c · F · m/V(t) − k<sub>K</sub> · c</p>
+<p>Michaelis-Menten: dc/dt = −V<sub>max</sub> · c/(K<sub>m</sub> + c) · F · m/V(t) − k<sub>K</sub> · c</p>
+<p>F = Licht × CO₂ × NH₄⁺-Anteil, bezogen auf den Versuch (F = 1 beim mittleren pH-Wert und bei der Lichtstärke des Versuchs), mal 1/(1 + (NH₃/EC₅₀)²). pK<sub>a</sub>(NH₄⁺) = 0,09018 + 2729,92/T mit T in Kelvin, bei 22 °C also 9,34.</p></details>
+<details><summary>Messwerte als Tabelle</summary><div class="scroll"><table id="tab"></table></div><p class="small" style="margin-top:8px"><span id="tabU">mg NH₄⁺/L</span>, Mittelwert ± Standardabweichung der Gläser.<span class="orig"> Je drei Gläser, Blindwert abgezogen.</span></p></details>
+</section>
+
+<style>
+dialog{width:min(680px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;border:0;border-radius:12px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:15px}dialog input,dialog textarea,dialog select{font:400 16px "Hanken Grotesk",system-ui,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog textarea{height:170px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}.felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;align-items:end}
+#impM{padding:10px 12px;border-radius:8px;background:var(--field);font-size:15px;margin:12px 0}#impM.f{background:var(--warn)}
+</style>
+<dialog id="imp" aria-labelledby="impH"><h2 id="impH">Messwerte importieren</h2>
+<p>Zellen aus Excel oder Google Sheets kopieren und einfügen, oder eine CSV-Datei wählen. Die erste Zeile enthält die Überschriften: <b>t</b> für die Zeit in Stunden, <b>E1, E2 …</b> für Gläser mit Elodea, <b>K1, K2 …</b> für Kontrollen. Komma und Punkt sind als Dezimalzeichen erlaubt.</p>
+<label for="imp-file">CSV- oder Textdatei<input type="file" id="imp-file" accept=".csv,.tsv,.txt,text/csv,text/plain"></label>
+<label for="imp-text" style="margin-top:12px">Messwerte<textarea id="imp-text" spellcheck="false" autocapitalize="off" placeholder="t;E1;E2;E3;K1;K2;K3&#10;0;0,753;0,754;0,729;0,751;0,748;0,732&#10;2;0,633;0,623;0,603;0,732;0,708;0,734"></textarea></label>
+<div class="akt"><button type="button" class="zw" id="impBsp">Aktuelle Daten einsetzen</button></div>
+<div id="impM" role="status"></div>
+<div class="felder" id="impF"></div>
+<div class="akt"><button type="button" id="impOk">Importieren</button><button type="button" class="zw" id="impZu">Abbrechen</button></div>
+<p class="small" style="margin:12px 0 0">Die Daten bleiben in diesem Browser gespeichert. Andere Personen mit dem Link sehen sie nicht.</p></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const avg=a=>a.length?a.reduce((x,y)=>x+y)/a.length:NaN,sd=a=>{if(a.length<2)return 0;const m=avg(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+// Originalversuch. Ein Import liefert ein Objekt mit demselben Aufbau.
+const ORIG={name:'Elodea halbiert das Ammonium in gut acht Stunden',type:'abs',T:[0,2,4,6,8,10,12,14,16],
+ soll:[2.5,2.102,1.768,1.487,1.25,1.051,.884,.743,.625],
+ E:[[.753,.754,.729],[.633,.623,.603],[.554,.527,.554],[.491,.459,.443],[.395,.355,.380],[.339,.301,.297],[.322,.273,.265],[.268,.226,.236],[.213,.214,.181]],
+ K:[[.751,.748,.732],[.732,.708,.734],[.734,.716,.756],[.727,.739,.741],[.766,.746,.702],[.732,.733,.735],[.711,.726,.719],[.741,.720,.711],[.704,.697,.730]],
+ p:{c0:2.5,cB:.07,V0:400,Vs:5,m:2,ph0:7.4,ph1:7.8,kh:7.5+100/84.007/.35663,I:58,tc:22}};
+let GL=[],D,T,END,CE,CK,ME,MK,KD,C0,CMAX,HATK,KB,DOT,TK=295.15,REF=1;
+const f=(x,n=2)=>x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n});
+let U=0;                                                                     // 0: mg/L, 1: µmol/L
+const MN=1000/18.04,MH=1000/17.03,MC=1000/44.01;
+const kon=x=>U?f(x*MN,1)+' µmol/L':f(x)+' mg/L',sN=()=>U?MN:1,uL=()=>U?'µmol':'mg';
+const zt=x=>x.toLocaleString('de-DE',{maximumFractionDigits:2});
+const sig=x=>x>=100?f(x,0):x>=10?f(x,1):x>=.1?f(x,2):f(x,3);
+
+// Wasserchemie, Temperatur aus dem Versuch
+const DH=.35663;
+const nh=p=>1/(1+10**(.09018+2729.92/TK-p));
+const co2=(p,alk)=>alk*10**(6.37-.0058*(TK-295.15)-p)/(1+2*10**(p-10.35+.0096*(TK-295.15)))*44.01; // mg/L
+const phOf=(c,alk)=>{let a=4,b=11;for(let i=0;i<50;i++){const m=(a+b)/2;co2(m,alk)>c?a=m:b=m}return(a+b)/2};
+const fL=I=>.3+.7*Math.tanh(I/73),fC=c=>.5+.5*c/(c+3.52);
+const nh3=(c,p)=>c*nh(p)*17.03/18.04;
+const F=(c,p,q)=>fL(q.I)*fC(co2(p,q.alk))*(1-nh(p))/REF/(1+(nh3(c,p)/q.ec)**2);
+const rate=(mod,k,km,c)=>mod?k*c/(km+c):k*c;
+function sim(mod,k,km,q){                                                    // Runge-Kutta 4
+  const V0=D.p.V0/1000,Vs=D.p.Vs/1000,out=[],ph=t=>q.ph+q.dph*t/END;let c=q.c0,pl=0,dr=0,pr=0;
+  out.idx=[0];out.push({t:0,c,V:V0,pl,dr,pr,ph:ph(0)});
+  for(let i=0;i<T.length-1;i++){const dt=T[i+1]-T[i],n=Math.min(48,Math.max(8,Math.ceil(dt*2))),h=dt/n,V=q.korr?V0-Vs*(i+1):V0;if(q.korr)pr+=c*Vs;
+    const up=(t,c)=>rate(mod,k,km,c)*F(c,ph(t),q)*q.m,r=(t,c)=>-up(t,c)/V-KD*c;
+    for(let j=0;j<n;j++){const t=T[i]+j*h,a=r(t,c),b=r(t+h/2,c+h/2*a),d=r(t+h/2,c+h/2*b),e=r(t+h,c+h*d),c2=Math.max(0,c+h/6*(a+2*b+2*d+e));
+      const drift=KD*(c+c2)/2*V*h;dr+=drift;pl+=(c-c2)*V-drift;c=c2;out.push({t:t+h,c,V,pl,dr,pr,ph:ph(t+h)})}
+    out.idx.push(out.length-1)}
+  return out}
+const at=(s,t)=>{const i=s.findIndex(p=>p.t>=t-1e-9);if(i<1)return s[Math.max(0,i)];const a=s[i-1],b=s[i];return{...b,c:a.c+(b.c-a.c)*(t-a.t)/(b.t-a.t)}};
+const EXP=(ec,korr)=>({c0:C0,ph:D.p.ph0,dph:D.p.ph1-D.p.ph0,alk:D.p.kh*DH,I:D.p.I,m:D.p.m,ec,korr});
+function fit(mod,km,ec,korr,CEw=CE){                                                // Gauss-Newton auf k (bzw. Vmax) und c0
+  const q=EXP(ec,korr),MEw=CEw.map(avg),da=MEw.flatMap((m,i)=>isFinite(m)?[i]:[]),m0=MEw[da[0]],l=da.at(-1),k0=Math.max(1e-5,(Math.log(m0/Math.max(MEw[l],.02*m0))/(T[l]-T[da[0]])-KD)*D.p.V0/1000/D.p.m);
+  let p=[Math.log(mod?k0*(km+m0/2):k0),m0];
+  const y=p=>{const s=sim(mod,Math.exp(p[0]),km,{...q,c0:p[1]});return s.idx.map(i=>s[i].c)};
+  for(let it=0;it<14;it++){const e1=1e-4,a=y(p),u=y([p[0]+e1,p[1]]),v=y([p[0],p[1]+e1]);let A=0,B=0,C=0,g=0,h=0;
+    a.forEach((x,i)=>{const w=CEw[i].length;if(!w)return;const r=MEw[i]-x,j=(u[i]-x)/e1,l=(v[i]-x)/e1;A+=w*j*j;B+=w*j*l;C+=w*l*l;g+=w*j*r;h+=w*l*r});
+    const d=A*C-B*B,x=(C*g-B*h)/d,z=(A*h-B*g)/d;if(!isFinite(x)||!isFinite(z))break;
+    p=[Math.max(-18,p[0]+Math.max(-1,Math.min(1,x))),Math.max(.05*m0,p[1]+z)];if(Math.abs(x)+Math.abs(z)<1e-9)break}
+  const a=y(p),all=CEw.flat(),M=avg(all);let s=0,st=0;CEw.forEach((r,i)=>r.forEach(x=>{s+=(x-a[i])**2;st+=(x-M)**2}));
+  return{k:Math.exp(p[0]),c0:p[1],sse:s,rmse:Math.sqrt(s/all.length),r2:1-s/st}}
+function drift(){                                                            // exponentielle Drift der Kontrollen
+  const P=CK.flatMap((r,i)=>r.map(c=>[T[i],c]));if(new Set(P.map(p=>p[0])).size<2)return 0;let c=avg(P.map(p=>p[1])),k=0;
+  for(let it=0;it<20;it++){let A=0,B=0,C=0,g=0,h=0;for(const[t,y]of P){const e=Math.exp(-k*t),j=e,l=-c*t*e,r=y-c*e;A+=j*j;B+=j*l;C+=l*l;g+=j*r;h+=l*r}const d=A*C-B*B;if(!d)return 0;c+=(C*g-B*h)/d;k+=(A*h-B*g)/d}
+  return isFinite(k)?k:0}
+function bereich(){                                                          // 95-%-Bereich von Km (Profil, F-Test)
+  const N=CE.flat().length,df=N-3,s1=fit(0,1,.5,true).sse,G=[];for(let i=0;i<=36;i++){const km=CMAX*10**(-1.3+i*3.6/36),s=fit(1,km,.5,true).sse;if(isFinite(s))G.push([Math.log10(km),s])}
+  const b=G.reduce((a,x)=>x[1]<a[1]?x:a),mn=Math.min(b[1],s1),tq=1.96+2.37/df+2.8/df**2+2.5/df**3,g=mn*(1+tq*tq/df)+1e-15;
+  const ix=G.findIndex(x=>x[1]<=g),jx=G.findLastIndex(x=>x[1]<=g),z=(a,c)=>10**(a[0]+(c[0]-a[0])*(g-a[1])/(c[1]-a[1]));
+  const lo=ix>0?z(G[ix-1],G[ix]):null,hi=s1<=g?null:jx>=0&&jx<G.length-1?z(G[jx],G[jx+1]):null;
+  const auf=x=>{const p=10**(Math.floor(Math.log10(x))-1);return Math.ceil(x/p-1e-9)*p};
+  return{lo:lo&&auf(lo),hi,best:10**b[0],def:hi?10**b[0]:lo?auf(lo):CMAX}}
+const half=s=>{const h=s[0].c/2,i=s.findIndex(x=>x.c<=h);if(i<1)return null;const a=s[i-1],b=s[i];return a.t+(a.c-h)/(a.c-b.c)*(b.t-a.t)};
+
+// Regler
+const lg=v=>10**v;
+const R=[
+ ['ph','pH zu Beginn',6,9.5,.05,7.4,v=>f(v,2)],
+ ['co','CO₂ zu Beginn',-1.3,2.7,.01,0,v=>U?sig(lg(v)*MC)+' µmol/L':sig(lg(v))+' mg/L'],
+ ['li','Licht (PPFD)',0,300,1,58,v=>f(v,0)+' µmol m⁻² s⁻¹'],
+ ['c0','NH₄⁺ zu Beginn',.25,20,.05,2.5,kon],
+ ['dp','pH-Änderung im Versuch',-1,1.5,.05,.4,v=>(v<0?'−':'+')+f(Math.abs(v),2)],
+ ['kh','Karbonathärte gesamt',2,20,.1,10,v=>U?f(v*DH,2)+' mmol/L':f(v,1)+' °dH'],
+ ['ma','Elodea, Frischgewicht',0,8,.1,2,v=>f(v,1)+' g'],
+ ['km','Kₘ für Michaelis-Menten',0,2,.01,Math.log10(3.5),v=>U?sig(lg(v)*MN)+' µmol/L':sig(lg(v))+' mg/L'],
+ ['ec','NH₃-EC₅₀ (Annahme)',-1,.7,.01,Math.log10(.5),v=>U?sig(lg(v)*MH)+' µmol/L':sig(lg(v))+' mg/L']];
+$('reg1').insertAdjacentHTML('beforeend',R.map(r=>`<label for="${r[0]}-s"><span>${r[1]}</span><output id="${r[0]}-v"></output><input type="range" id="${r[0]}-s" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${r[5]}"></label>`).join('')+'<button type="button" id="reset">Zurück zum Versuch</button>');
+const S=Object.fromEntries(R.map(r=>[r[0],r[5]]));                           // exakte Werte, unabhängig von der Reglerstufe
+let G={};
+const setv=(id,v)=>{S[id]=v;$(id+'-s').value=v};
+function lade(d){                                                            // Datensatz aktivieren
+  const p=d.p,w=d.type==='umol'?1/MN:1;D=d;T=d.T;END=T.at(-1);TK=273.15+p.tc;
+  const A0=avg([...d.E[0],...(d.K[0]||[])]),cal=d.type==='abs'?a=>a*(p.c0+p.cB)/A0-p.cB:a=>a*w;
+  CE=d.E.map(r=>r.map(cal));CK=T.map((_,i)=>(d.K[i]||[]).map(cal));const Es=d.Es||(d.E.every(r=>r.length===d.E[0].length)?d.E:null);
+  GL=Es?Es[0].map((_,j)=>Es.map(r=>r[j]==null?[]:[cal(r[j])])).filter(g=>g.filter(x=>x.length).length>3):[];ME=CE.map(avg);MK=CK.map(avg);HATK=CK.some(r=>r.length);
+  C0=d.type==='abs'?p.c0:ME[0];CMAX=Math.max(C0,...ME);KD=drift();DOT=C0*p.V0/1000/40;
+  REF=1;REF=fL(p.I)*fC(co2((p.ph0+p.ph1)/2,p.kh*DH))*(1-nh((p.ph0+p.ph1)/2));KB=bereich();
+  const v={ph:p.ph0,co:Math.log10(co2(p.ph0,p.kh*DH)),li:p.I,c0:C0,dp:p.ph1-p.ph0,kh:p.kh,ma:p.m,km:Math.log10(KB.def),ec:Math.log10(.5)};
+  const mx={li:3*p.I,c0:4*C0,ma:3*p.m,kh:p.kh,km:v.km+.5,co:v.co,dp:v.dp,ph:0,ec:0},mi={c0:C0/10,km:v.km-.5,kh:p.kh,co:v.co,dp:v.dp,li:0,ma:0,ph:9,ec:0};
+  R.forEach(r=>{const e=$(r[0]+'-s');r[5]=v[r[0]];e.min=Math.min(r[2],mi[r[0]]);e.max=Math.max(r[3],mx[r[0]]);e.step=r[4];setv(r[0],r[5])});
+  $('c0-s').step=C0<1?.01:.05;$('korr').checked=true;const z=$('zeit');z.max=END;z.step=END/64;z.value=END*.375;
+  const eig=d!==ORIG;document.body.classList.toggle('eigen',eig);$('titel').textContent=d.name;
+  $('eigT').textContent=`${f(p.m,p.m%1?2:0)} g Elodea in ${f(p.V0,0)} mL, ${f(p.tc,p.tc%1?1:0)} °C, ${T.length} Messzeitpunkte über ${zt(END)} h.`;
+  const n=T.length-1;$('bilH').textContent=`Massenbilanz nach ${zt(END)} Stunden`;
+  $('bilT').textContent=p.Vs?`${n} Proben zu ${zt(p.Vs)} mL verkleinern das Volumen bis zur letzten Messung von ${zt(p.V0)} auf ${zt(p.V0-n*p.Vs)} mL. Dadurch steigt die Abnahme je Liter bei gleicher Pflanzenleistung.`:'Kein Probenvolumen angegeben. Das Volumen bleibt daher konstant.';
+  $('calT').textContent=d.type==='abs'?`c = A · (${f(p.c0)} + ${f(p.cB)}) / ${f(A0,4)} − ${f(p.cB)} mg/L. Der Mittelwert aller Gläser bei der ersten Messung dient als Einpunkt-Eichung, ${f(p.cB)} mg/L ist der Blindwert.`:'Die Konzentrationen wurden direkt importiert.'}
+
+function calc(){
+  const ec=lg(S.ec),km=lg(S.km),korr=$('korr').checked,alk=S.kh*DH;
+  const q={c0:S.c0,ph:S.ph,dph:S.dp,alk,I:S.li,m:S.ma,ec,korr};
+  const f1=fit(0,1,ec,korr),f2=fit(1,km,ec,korr);
+  const s1=sim(0,f1.k,1,q),s2=sim(1,f2.k,km,q),sk=sim(0,0,1,{...q,m:0});
+  const gl=[0,1].map(mod=>GL.length<2?[]:GL.map(g=>{const e=fit(mod,mod?km:1,ec,korr,g),s=sim(mod,e.k,mod?km:1,q),z=s.at(-1);return{k:e.k,h:half(s),c:z.c,pl:z.pl,rest:z.c*z.V,pr:z.pr,dr:z.dr}}));
+  const isRef=R.every(r=>['km','ec'].includes(r[0])||Math.abs(S[r[0]]-r[5])<1e-9);
+  G={gl,q,f1,f2,s1,s2,sk,km,isRef}}
+
+function text(){
+  const{gl,q,f1,f2,s1,s2,km,isRef}=G,e1=s1.at(-1),e2=s2.at(-1),h1=half(s1),h2=half(s2),hs=h=>h?f(h,1)+' h':'> '+zt(END)+' h';
+  const S_=(m,k)=>{const a=gl[m].map(x=>x[k]);return a.length>1&&a.every(x=>x!==null&&isFinite(x))?sd(a):null},pm=(x,s,n)=>f(x,n)+(s===null?'':' ± '+f(s,n)),nN=U?1:2;
+  const hp=(h,m)=>h?pm(h,S_(m,'h'),1)+' h':hs(h),cp=(c,m)=>pm(c*sN(),S_(m,'c')===null?null:S_(m,'c')*sN(),nN)+' '+uL()+'/L',le=CE.at(-1);
+  R.forEach(r=>$(r[0]+'-v').textContent=r[6](S[r[0]]));
+  $('zahlen').innerHTML=[[hp(h1,0),'Halbwertszeit, 1. Ordnung'],[hp(h2,1),'Halbwertszeit, Michaelis-Menten'],[cp(e1.c,0),'nach '+zt(END)+' h, 1. Ordnung'],[cp(e2.c,1),'nach '+zt(END)+' h, Michaelis-Menten']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('gem').textContent=`Gemessen nach ${zt(END)} h: ${pm(avg(le)*sN(),le.length>1?sd(le)*sN():null,nN)} ${uL()}/L`+(le.length>1?` (Mittelwert ± SD, n = ${le.length}).`:'.')+(gl[0].length?` Bei den Modellwerten stammt die SD aus der getrennten Anpassung der ${GL.length} Elodea-Gläser.`:' Für die SD der Modellwerte braucht es mindestens zwei Elodea-Gläser.');
+  const mx=Math.max(...s1.map(x=>nh3(x.c,x.ph))),inh=1-1/(1+(mx/q.ec)**2),w=[];
+  if(!isRef)w.push('Die Kurven zeigen dein Szenario, die Punkte bleiben die Messwerte des Versuchs.');
+  if(q.c0>CMAX*1.04)w.push('Über '+kon(CMAX)+' wurde nicht gemessen. Die 1. Ordnung überschätzt dort die Aufnahme, sobald Sättigung einsetzt.');
+  if(KB.lo&&km<KB.lo*.97)w.push('Kₘ unter etwa '+kon(KB.lo)+' passt signifikant schlechter zu deinen Daten.');
+  if(inh>.1)w.push(`NH₃ hemmt die Aufnahme im Modell zeitweise um ${f(inh*100,0)} %.`);
+  if(KB.hi&&km>KB.hi*1.03)w.push('Kₘ über etwa '+kon(KB.hi)+' passt signifikant schlechter zu deinen Daten.');
+  if(f1.r2<.7&&f2.r2<.7)w.push('Beide Modelle beschreiben diese Messwerte nur schlecht.');
+  if(!HATK)w.push('Ohne Kontrollen wird keine Drift abgezogen.');
+  $('hinweis').textContent=w.join(' ');
+  const tot=q.c0*D.p.V0/1000,rest=e1.c*e1.V,B=[['Aufgenommen durch Elodea',e1.pl,'var(--plant)','pl'],['Noch im Wasser',rest,'var(--fo)','rest'],['Mit Proben entnommen',e1.pr,'var(--mm)','pr'],['Verlust wie in der Kontrolle',e1.dr,'var(--ctl)','dr']];if(e1.dr<0)B[3][0]='Zunahme wie in der Kontrolle';
+  $('bilanz').innerHTML=`<div class="stab">${B.map(b=>`<i style="width:${Math.max(0,b[1]/tot*100)}%;background:${b[2]}"></i>`).join('')}</div><p class="small">Start: ${f(tot*sN(),U?1:2)} ${uL()} NH₄⁺ je Glas (1. Ordnung${S_(0,'pl')===null?'':', Werte ± SD'})</p><div class="bil">${B.map(b=>`<i style="background:${b[2]}"></i><span>${b[0]}</span><b>${pm(b[1]*sN(),S_(0,b[3])===null?null:S_(0,b[3])*sN(),U?1:3)} ${uL()}, ${f(b[1]/tot*100,0)} %</b>`).join('')}</div>`;
+  const a=fit(0,1,q.ec,true).k,b=fit(0,1,q.ec,false).k;
+  $('korrT').textContent=`k mit Korrektur: ${f(a,4)} L g⁻¹ h⁻¹, ohne: ${f(b,4)}. Ohne Korrektur würde die Pflanzenleistung um ${f((b/a-1)*100,0)} % überschätzt.`;if(!D.p.Vs)$('korrT').textContent='Ohne Probenvolumen hat die Korrektur keine Wirkung.';
+  const rows=[['Konstante ± SD','k = '+pm(f1.k,S_(0,'k'),4)+' L g⁻¹ h⁻¹','Vmax = '+pm(f2.k*sN(),S_(1,'k')===null?null:S_(1,'k')*sN(),U?2:3)+' '+uL()+' g⁻¹ h⁻¹'],['Kₘ','entfällt',kon(km)+(KB.hi&&Math.abs(km/KB.best-1)<.02?' (angepasst)':' (gesetzt)')],['R²',f(f1.r2,4),f(f2.r2,4)],['Mittlerer Fehler (RMSE)',f(f1.rmse*sN(),U?1:3)+' '+uL()+'/L',f(f2.rmse*sN(),U?1:3)+' '+uL()+'/L']];
+  $('fit').innerHTML='<thead><tr><th></th><th>1. Ordnung</th><th>Michaelis-Menten</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';
+  $('fitT').textContent=KB.hi?`Deine Daten zeigen eine Sättigung: Am besten passt Kₘ = ${kon(KB.best)}. Der 95-%-Bereich ${KB.lo?'reicht von '+kon(KB.lo)+' bis '+kon(KB.hi):'endet bei '+kon(KB.hi)}. Michaelis-Menten beschreibt die Messung signifikant besser als die 1. Ordnung.`:KB.lo?`Michaelis-Menten passt nicht signifikant besser als die 1. Ordnung. Deine Daten legen für Kₘ nur eine Untergrenze von etwa ${kon(KB.lo)} fest (95 %), nach oben ist Kₘ offen. Die Untergrenze ist voreingestellt und zeigt die stärkste Krümmung, die noch zu den Messungen passt.`:'Aus diesen Daten lässt sich Kₘ nicht eingrenzen. Voreingestellt ist die höchste gemessene Konzentration.';
+  $('nhT').textContent=`Höchstwert ${U?f(mx*MH,2)+' µmol/L':f(mx,3)+' mg/L'}, Hemmung im Modell höchstens ${f(inh*100,inh<.1?1:0)} %. ${Math.abs(q.dph)<.005?`Der NH₃-Anteil bleibt bei ${f(nh(q.ph)*100,1)} % (pH ${f(q.ph)}).`:`Der NH₃-Anteil ${q.dph<0?'sinkt':'steigt'} von ${f(nh(q.ph)*100,1)} % bei pH ${f(q.ph)} auf ${f(nh(q.ph+q.dph)*100,1)} % bei pH ${f(q.ph+q.dph)}.`}`}
+
+const nice=m=>{const p=10**Math.floor(Math.log10(m/7)),x=m/7/p;return(x<=1?1:x<=2?2:x<=2.5?2.5:x<=5?5:10)*p};
+const xst=()=>[.1,.25,.5,1,2,3,4,6,12,24,48,72,168,336,720].find(s=>END/s<=8.5)||nice(END);
+const dz=s=>{let d=0;while(d<5&&Math.abs(s*10**d-Math.round(s*10**d))>1e-6)d++;return d};
+function axes(sv,H,xm,ym,xs,xl,yl){const st=nice(ym),d=dz(st),W=sv.clientWidth,L=52,Rr=14,Tt=26,Bb=46;ym=Math.ceil(ym/st-1e-6)*st;
+  const X=x=>L+x/xm*(W-L-Rr),Y=y=>H-Bb-y/ym*(H-Tt-Bb),un=s=>/^2(0*)$/.test(s.toExponential().split('e')[0])?4:5,ln=(a,b,c,e)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="var(--mute)"/>`;let g='';
+  for(let i=0;i*st<=ym*1.0001;i++){const y=Y(i*st);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="var(--line)"/>`+ln(L-7,y,L,y)+`<text x="${L-10}" y="${y+4}" text-anchor="end">${f(i*st,d)}</text>`}
+  const a=st/un(st),b=xs/(un(xs)===4?2:xs===1||xs===4||xs===12?2:un(xs));for(let i=1;i*a<ym*.9999;i++)g+=ln(L-4,Y(i*a),L,Y(i*a));
+  for(let i=0;i*b<=xm*1.0001;i++)g+=ln(X(i*b),H-Bb,X(i*b),H-Bb+4);
+  for(let i=0;i*xs<=xm*1.0001;i++)g+=ln(X(i*xs),H-Bb,X(i*xs),H-Bb+7)+`<text x="${X(i*xs)}" y="${H-Bb+21}" text-anchor="middle">${f(i*xs,dz(xs))}</text>`;
+  g+=ln(L,Tt,L,H-Bb)+ln(L,H-Bb,W-Rr,H-Bb)+`<text x="${L}" y="14">${yl}</text><text x="${W-Rr}" y="${H-5}" text-anchor="end">${xl}</text>`;sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);return{X,Y,g,W}}
+const path=(a,X,Y,c,x)=>`<path d="${a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" ${x||''}/>`;
+
+function draw(){
+  const{q,f1,f2,s1,s2,sk,km}=G,z=+$('zeit').value,z1=$('zeig1').checked,z2=$('zeig2').checked;
+  {const H1=innerWidth<861?300:400,sv=$('c1'),ym=Math.max(CMAX*1.12,q.c0*1.1,...CE.flat(),...CK.flat().map(x=>x*1.05)),{X,Y:Y0,g}=axes(sv,H1,END,ym*sN(),xst(),'Zeit in h',uL()+' NH₄⁺/L'),Y=v=>Y0(v*sN());G.X=X;
+   const pts=(W,M,c,dx)=>W.map((r,i)=>{if(!r.length)return'';const s=sd(r),x=X(T[i])+dx;return`<path d="M${x} ${Y(M[i]-s)}V${Y(M[i]+s)}M${x-5} ${Y(M[i]-s)}h10M${x-5} ${Y(M[i]+s)}h10" stroke="${c}" stroke-width="1.5"/><circle cx="${x}" cy="${Y(M[i])}" r="4" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`}).join('');
+   const cv=s=>s.map(p=>[p.t,p.c]);
+   sv.innerHTML=g+`<line x1="${X(z)}" x2="${X(z)}" y1="26" y2="${H1-46}" stroke="var(--ink)" opacity=".35"/>`+(D.soll?path(T.map((t,i)=>[t,D.soll[i]]),X,Y,'var(--ink)','stroke-dasharray="4 5" style="stroke-width:1.5"'):'')+(HATK?path(cv(sk),X,Y,'var(--ctl)'):'')+(z2?path(cv(s2),X,Y,'var(--mm)'):'')+(z1?path(cv(s1),X,Y,'var(--fo)'):'')+pts(CK,MK,'var(--ctl)',0)+pts(CE,ME,'var(--ink)',0)}
+  {const sv=$('c2'),cm=Math.max(4*CMAX,q.c0*1.15),lo=Math.max(0,Math.min(...ME)),hi=Math.max(...ME),ff=c=>F(c,q.ph+q.dph/2,q),A=Array.from({length:81},(_,i)=>i*cm/80),a=A.map(c=>[c,rate(0,f1.k,1,c)*ff(c)]),b=A.map(c=>[c,rate(1,f2.k,km,c)*ff(c)]);
+   const ym=Math.max(...a.map(p=>p[1]),...b.map(p=>p[1]),1e-9)*1.12,{X:X0,Y:Y0,g}=axes(sv,300,cm*sN(),ym*sN(),nice(cm*sN()),uL()+' NH₄⁺/L',uL()+' g⁻¹ h⁻¹'),X=v=>X0(v*sN()),Y=v=>Y0(v*sN());
+   sv.innerHTML=`<rect x="${X(lo)}" y="26" width="${X(hi)-X(lo)}" height="228" fill="var(--bg)" opacity=".7"/>`+g+`<text x="${X(lo)+4}" y="42">gemessen</text>`+(z2?path(b,X,Y,'var(--mm)'):'')+(z1?path(a,X,Y,'var(--fo)'):'')+lab(a,b,X,Y,z1,z2)}
+  {const sv=$('c3'),a=s1.map(p=>[p.t,nh3(p.c,p.ph)]),b=s2.map(p=>[p.t,nh3(p.c,p.ph)]),ym=Math.max(...a.map(p=>p[1]),...b.map(p=>p[1]))*1.15,{X,Y:Y0,g}=axes(sv,220,END,ym*(U?MH:1),xst(),'Zeit in h',uL()+' NH₃/L'),Y=v=>Y0(v*(U?MH:1));
+   sv.innerHTML=g+(z2?path(b,X,Y,'var(--mm)'):'')+(z1?path(a,X,Y,'var(--fo)'):'')}
+  glas(z)}
+function lab(a,b,X,Y,z1,z2){const i=66,up=a[i][1]>=b[i][1],t=(p,n,o)=>`<text x="${X(p[0])}" y="${Y(p[1])+(o?-12:24)}" text-anchor="${o?'end':'middle'}" style="fill:var(--ink)">${n}</text>`;return(z1?t(a[i],'1. Ordnung',up):'')+(z2?t(b[i],'Michaelis-Menten',!up):'')}
+
+// Gläser: Maße nach WECK Sturzglas 580 mL (108 / 80 / 107 mm)
+const rnd=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5;return x-Math.floor(x)};
+function jar(x0,p,m,name){const u=1.95,cx=x0,by=212,hw=y=>(40+(by-y)/u/107*7.5)*u,h=79*p.V*1000/D.p.V0*u,top=by-h,n=Math.min(330,Math.round(p.c*p.V/DOT));let s='';
+  s+=`<path d="M${cx-hw(top)+4} ${top}L${cx-74} ${by-12}Q${cx-72} ${by-5} ${cx-62} ${by-5}H${cx+62}Q${cx+72} ${by-5} ${cx+74} ${by-12}L${cx+hw(top)-4} ${top}Z" fill="light-dark(#9fd3e6,#245a70)"/><ellipse cx="${cx}" cy="${top}" rx="${hw(top)-4}" ry="6" fill="light-dark(#c4e6f1,#3a7a92)"/>`;
+  if(m>0){const st=Math.min(6,Math.max(1,Math.round(m)));for(let k=0;k<st;k++){const bx=cx-(st-1)*13+k*26,le=h*.86-(k%2)*18,wv=y=>bx+Math.sin(y/17+k*2)*6;let d='';for(let y=0;y<=le;y+=4)d+=(y?'L':'M')+wv(y).toFixed(1)+' '+(by-8-y);s+=`<path d="${d}" fill="none" stroke="var(--plant)" stroke-width="2.5"/>`;
+    for(let y=8;y<le;y+=8){const x=wv(y),yy=by-8-y,l=11-4*y/le;s+=`<path d="M${x} ${yy}q${-l*.6} ${-6} ${-l} ${-2}q${l*.5} ${4} ${l} 2q${l*.6} ${-6} ${l} ${-2}q${-l*.5} 4 ${-l} 2" fill="var(--plant)"/>`}}}
+  for(let i=0;i<n;i++){const y=top+9+rnd(i,2)*(h-22),w=hw(y)-11;s+=`<circle cx="${(cx-w+rnd(i,1)*2*w).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="light-dark(#d9540b,#ff8a4c)"/>`}
+  s+=`<path d="M${cx-94} 16L${cx-78} ${by-12}Q${cx-76} ${by} ${cx-62} ${by}H${cx+62}Q${cx+76} ${by} ${cx+78} ${by-12}L${cx+94} 16" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="${cx-105}" y="8" width="210" height="13" rx="6.5" fill="var(--field)" stroke="var(--ink)" stroke-width="2.5"/><path d="M${cx-80} 40L${cx-70} ${by-40}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  return s+`<text x="${cx}" y="234" text-anchor="middle" font-weight="800">${name}</text><text x="${cx}" y="253" text-anchor="middle">${kon(p.c)} in ${f(p.V*1000,0)} mL</text>`}
+function glas(z){$('glas').innerHTML=jar(130,at(G.s1,z),G.q.m,'Mit Elodea (1. Ordnung)')+jar(390,at(G.sk,z),0,HATK?'Kontrolle':'Ohne Pflanze');$('zeitO').textContent=f(z,2)+' h'}
+
+function all(){calc();text();draw()}
+R.forEach(r=>$(r[0]+'-s').addEventListener('input',e=>{const id=r[0];S[id]=+e.target.value;const alk=S.kh*DH;
+  if(id==='co'){const p=Math.min(9.5,Math.max(6,phOf(lg(S.co),alk)));setv('ph',p);setv('co',Math.log10(co2(p,alk)))}
+  if(id==='ph'||id==='kh')setv('co',Math.log10(co2(S.ph,alk)));
+  all()}));
+$('korr').addEventListener('change',all);['zeig1','zeig2'].forEach(i=>$(i).addEventListener('change',draw));$('zeit').addEventListener('input',draw);
+$('reset').addEventListener('click',()=>{R.forEach(r=>setv(r[0],r[5]));$('korr').checked=true;all()});
+let run=0;$('play').addEventListener('click',()=>{const z=$('zeit'),b=$('play');if(run){clearInterval(run);run=0;b.textContent='Abspielen';return}if(+z.value>=END)z.value=0;b.textContent='Anhalten';run=setInterval(()=>{z.value=+z.value+END/64;draw();if(+z.value>=END-1e-6){clearInterval(run);run=0;b.textContent='Abspielen'}},110)});
+const pmT=r=>f(avg(r)*sN(),U?1:2)+(r.length>1?' ± '+f(sd(r)*sN(),U?1:2):'')+' '+uL()+'/L';
+const tip=$('tip'),mv=e=>{const b=$('c1').getBoundingClientRect(),x=e.clientX-b.left,t=Math.max(0,Math.min(END,(x-G.X(0))/(G.X(END)-G.X(0))*END)),k=T.reduce((b,v,i)=>Math.abs(v-t)<Math.abs(T[b]-t)?i:b,0);
+  tip.innerHTML=`<b>${f(t,2)} h</b>${$('zeig1').checked?`<br>1. Ordnung ${kon(at(G.s1,t).c)}`:''}${$('zeig2').checked?`<br>Michaelis-M. ${kon(at(G.s2,t).c)}`:''}<br>Kontrolle ${kon(at(G.sk,t).c)}${Math.abs(t-T[k])<END*.025?`<br>Elodea gem. ${pmT(CE[k])}${CK[k].length?`<br>Kontrolle gem. ${pmT(CK[k])}`:''}`:''}`;tip.style.display='block';tip.style.top='30px';tip.style.left=Math.max(0,x>b.width/2?x-tip.offsetWidth-14:x+14)+'px'};
+$('c1').addEventListener('pointermove',mv);$('c1').addEventListener('pointerdown',mv);$('c1').addEventListener('pointerleave',()=>tip.style.display='none');
+const tabelle=()=>{const n=U?1:2,z=x=>f(x*sN(),n),pm=r=>r.length?z(avg(r))+(r.length>1?' ± '+z(sd(r)):''):'–';$('tab').innerHTML=`<thead><tr><th>Zeit</th>${D.soll?'<th>C_soll</th>':''}<th>Elodea</th><th>Kontrolle</th></tr></thead><tbody>`+T.map((t,i)=>`<tr><td>${zt(t)} h</td>${D.soll?`<td>${z(D.soll[i])}</td>`:''}<td>${pm(CE[i])}</td><td>${pm(CK[i])}</td></tr>`).join('')+'</tbody>';$('tabU').textContent=uL()+' NH₄⁺/L';$('punkt').textContent=sig(DOT*sN())+' '+uL();$('legS').hidden=!D.soll};
+$('einh').addEventListener('change',e=>{U=+e.target.value;tabelle();all()});
+
+// Import
+const IF=[['typ','Art der Werte'],['name','Name des Versuchs'],['c0','NH₄⁺-Startwert, mg/L'],['cB','Blindwert, mg/L'],['V0','Volumen je Glas, mL'],['Vs','Probenvolumen, mL'],['m','Elodea je Glas, g'],['ph0','pH zu Beginn'],['ph1','pH am Ende'],['kh','Karbonathärte gesamt, °dH'],['I','Licht (PPFD), µmol m⁻² s⁻¹'],['tc','Temperatur, °C']];
+$('impF').innerHTML=IF.map(([i,l])=>`<label for="imp-${i}">${l}${i==='typ'?'<select id="imp-typ"><option value="abs">Absorption</option><option value="mg">Konzentration in mg/L</option><option value="umol">Konzentration in µmol/L</option></select>':`<input id="imp-${i}" ${i==='name'?'maxlength="60"':'inputmode="decimal"'}>`}</label>`).join('');
+const num=x=>/^[-+−]?(\d+([.,]\d*)?|[.,]\d+)(e[-+]?\d+)?$/i.test(x)?+x.replace('−','-').replace(',','.'):NaN;
+function lies(txt){                                                          // Text -> {T,E,K,soll,info}, wirft bei Fehlern
+  const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/).map((s,i)=>[i+1,s]).filter(x=>x[1].trim());
+  if(!L.length)throw'Noch keine Messwerte eingefügt.';
+  const hd=L[0][1].replace(/\s*[([]([^)\]]*)[)\]]/g,'_$1'),b=(L[1]||L[0])[1];
+  const sep=/\t/.test(b)?/\t/:/;/.test(b)?/;/:b.trim().split(/\s+/).length>1&&!/,\s/.test(b)?/\s+/:/,/,ws=String(sep)==='/\\s+/',cut=s=>(ws?s.trim():s).split(sep).map(x=>x.trim().replace(/^"|"$/g,''));
+  const H=cut(hd);if(isFinite(num(H[0])))throw'Die erste Zeile muss Überschriften enthalten, zum Beispiel: t E1 E2 E3 K1 K2 K3';
+  let ti=-1,fak=1;const ei=[],ki=[],weg=[];let si=-1;
+  H.forEach((h,i)=>{const n=h.toLowerCase();if(!n)return;
+    if(/mittel|mean|avg|stabw|stdev|(^|_)(sd|std)/.test(n))weg.push(h);
+    else if(/soll/.test(n))si=i;
+    else if(ti<0&&/^(t($|_)|zeit|time|stunde|h$|min$|minute|tag|day|d$)/.test(n)){ti=i;fak=/min/.test(n)?1/60:/tag|day|(^|_)d$/.test(n)?24:1}
+    else if(/^(e($|[\d_ .-])|elodea|pflanz|probe|versuch)/.test(n))ei.push(i);
+    else if(/^(k($|[\d_ .-])|kontr|contr|ctrl)/.test(n))ki.push(i);else weg.push(h)});
+  if(ti<0)throw'Keine Zeitspalte gefunden. Nenne sie „t“ oder „Zeit“.';
+  if(!ei.length)throw'Keine Elodea-Spalten gefunden. Nenne sie „E1“, „E2“ und so weiter.';
+  const Z=L.slice(1).map(([nr,s])=>{const c=cut(s);if(ws&&c.length!==H.length)throw`Zeile ${nr} hat ${c.length} Werte, die Überschrift ${H.length} Spalten.`;
+    const w=i=>{const x=c[i]??'';if(x===''||/^(-|–|na|n\/a|nan)$/i.test(x))return null;const v=num(x);if(!isFinite(v))throw`Zeile ${nr}: „${x.slice(0,20)}“ ist keine Zahl.`;return v},g=a=>a.map(w).filter(v=>v!==null),t=w(ti);
+    if(t===null)throw`Zeile ${nr}: Die Zeit fehlt.`;const e=g(ei);if(!e.length)throw`Zeile ${nr}: Kein Elodea-Wert vorhanden.`;return{t:t*fak,e,es:ei.map(w),k:g(ki),s:si<0?null:w(si)}}).sort((a,b)=>a.t-b.t);
+  if(Z.length<4)throw'Für die Anpassung braucht es mindestens 4 Zeitpunkte.';if(Z.length>300)throw'Höchstens 300 Zeitpunkte sind möglich.';
+  if(Z.some((z,i)=>i&&z.t-Z[i-1].t<1e-9))throw'Ein Zeitpunkt kommt doppelt vor.';
+  const t0=Z[0].t;return{T:Z.map(z=>z.t-t0),E:Z.map(z=>z.e),Es:Z.map(z=>z.es),K:Z.map(z=>z.k),soll:si>=0&&Z.every(z=>z.s!==null)?Z.map(z=>z.s):null,ne:ei.length,nk:ki.length,weg,t0}}
+const GR={c0:[1e-4,1e4],cB:[0,1e3],V0:[1,1e6],Vs:[0,1e5],m:[1e-3,1e5],ph0:[4,11],ph1:[4,11],kh:[.1,60],I:[0,3000],tc:[1,40]};
+function pruef(){
+  const d=lies($('imp-text').value),type=$('imp-typ').value,p={};
+  for(const[i,l]of IF)if(GR[i]){if(type!=='abs'&&(i==='c0'||i==='cB')){p[i]=0;continue}const v=num($('imp-'+i).value.trim()),[a,b]=GR[i];if(!(v>=a&&v<=b))throw`${l}: Bitte eine Zahl von ${zt(a)} bis ${zt(b)} eingeben.`;p[i]=v}
+  if(p.V0-p.Vs*(d.T.length-1)<.1*p.V0)throw'Die Proben würden fast das ganze Volumen verbrauchen. Prüfe Volumen und Probenvolumen.';
+  if(d.E[0].reduce((a,b)=>a+b)<=0)throw'Die erste Elodea-Messung muss größer als null sein.';
+  return{d:{name:$('imp-name').value.trim()||'Eigener Versuch',type,T:d.T,E:d.E,Es:d.Es,K:d.K,soll:d.soll&&type==='umol'?d.soll.map(x=>x/MN):d.soll,p},r:d}}
+const vor=()=>{const m=$('impM'),ab=$('imp-typ').value==='abs';for(const i of['c0','cB'])$('imp-'+i).parentElement.hidden=!ab;
+  try{const{r}=pruef();m.className='';m.textContent=`Erkannt: ${r.T.length} Zeitpunkte über ${zt(r.T.at(-1))} h, ${r.ne} Spalten mit Elodea, ${r.nk} Kontrollen${r.soll?', C_soll':''}.${r.weg.length?' Übersprungen: '+r.weg.join(', ')+'.':''}${r.t0?' Der erste Zeitpunkt wird als 0 h gesetzt.':''}`;$('impOk').disabled=false}
+  catch(e){m.className='f';m.textContent=typeof e==='string'?e:'Die Daten konnten nicht gelesen werden.';$('impOk').disabled=true}};
+const KEY='elodea-import-v1',merk=d=>{try{d?localStorage.setItem(KEY,JSON.stringify(d)):localStorage.removeItem(KEY)}catch{}};
+const halt=()=>{if(run){clearInterval(run);run=0;$('play').textContent='Abspielen'}};
+const zeige=d=>{halt();lade(d);tabelle();all()};
+const setz=()=>{for(const[i]of IF)if(GR[i])$('imp-'+i).value=zt(i==='c0'?C0:D.p[i])};
+$('impAuf').addEventListener('click',()=>{setz();vor();$('imp').showModal()});
+$('impZu').addEventListener('click',()=>$('imp').close());
+$('impBsp').addEventListener('click',()=>{const ne=Math.max(...D.E.map(r=>r.length)),nk=Math.max(0,...D.K.map(r=>r.length)),N=(n,b)=>Array.from({length:n},(_,i)=>b+(i+1)),fz=x=>x===undefined?'':String(+x.toPrecision(8)).replace('.',',');
+  $('imp-typ').value=D.type;$('imp-name').value=D===ORIG?'':D.name;setz();$('imp-text').value=[['t',...N(ne,'E'),...N(nk,'K')],...T.map((t,i)=>[t,...N(ne,'').map((_,j)=>D.E[i][j]),...N(nk,'').map((_,j)=>D.K[i][j])].map(fz))].map(r=>r.join(';')).join('\n');vor()});
+$('imp').addEventListener('input',e=>{if(e.target.id!=='imp-file')vor()});
+$('imp-file').addEventListener('change',async e=>{const x=e.target.files[0];if(!x)return;const m=$('impM');
+  if(/\.(xlsx?|ods|numbers)$/i.test(x.name)){m.className='f';m.textContent='Excel-Dateien kann die Seite nicht direkt lesen. Speichere die Tabelle als CSV oder kopiere die Zellen in das Textfeld.';return}
+  if(x.size>1e6){m.className='f';m.textContent='Die Datei ist zu groß (höchstens 1 MB).';return}
+  $('imp-text').value=await x.text();if(!$('imp-name').value)$('imp-name').value=x.name.replace(/\.\w+$/,'').slice(0,60);vor()});
+$('impOk').addEventListener('click',()=>{const alt=D;try{const{d}=pruef();zeige(d);if(![G.f1.k,G.f2.k,G.f1.sse].every(isFinite))throw'Die Modelle lassen sich an diese Werte nicht anpassen.';merk(d);$('imp').close();scrollTo(0,0)}catch(e){zeige(alt);$('impM').className='f';$('impM').textContent=typeof e==='string'?e:'Die Modelle lassen sich an diese Werte nicht anpassen.'}});
+$('impOrig').addEventListener('click',()=>{merk(null);zeige(ORIG)});
+let start=ORIG;try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.T?.length>3&&d.E?.length===d.T.length&&d.p)start=d}catch{}
+try{lade(start)}catch{lade(ORIG)}
+tabelle();calc();text();const ro=new ResizeObserver(draw);ro.observe($('c1'));draw();
+window.__t={fit,sim,half,get G(){return G},get KB(){return KB},get KD(){return KD}};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='file')was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
